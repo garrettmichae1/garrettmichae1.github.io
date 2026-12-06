@@ -1,0 +1,20 @@
+name = "ask-garrett"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Sites allowed to call the chat. Add http://localhost:8000 to test locally.
+ALLOWED_ORIGINS = "https://garrettmichae1.github.io"
+DEEPSEEK_MODEL = "deepseek-chat"
+
+# 10 questions per minute per visitor IP.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# The API key is a secret, not a var. Set it with:
+#   npx wrangler secret put DEEPSEEK_API_KEY
