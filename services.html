@@ -7,15 +7,13 @@
 <meta name="description" content="AI workshops, marketing automation, websites, training content, and custom AI systems for small businesses. Based in Clarksville, Tennessee. Free first consultation.">
 <meta property="og:title" content="Put AI to work in your business | Garrett Woodside">
 <meta property="og:description" content="Training, automation, websites, and custom AI that give your team hours back every week. Free first consultation.">
+<meta property="og:image" content="https://garrettmichae1.github.io/assets/services/slide-01.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/edsger.png">
+<link rel="preload" as="image" href="assets/services/slide-01.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-<script>
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('motion');
-  }
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #F3F5F1;
@@ -25,160 +23,88 @@
     --cobalt: #2446E0;
     --sun: #F2C230;
     --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-    --body: "Newsreader", Georgia, serif;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--body); font-size: 1.1875rem; line-height: 1.62; font-optical-sizing: auto;
-  }
-  a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, .button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  .measure { max-width: 34em; }
-  .eyebrow {
-    font-family: var(--display); font-weight: 700; font-size: 0.85rem;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobalt); margin: 0 0 14px;
-  }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--display); }
+  a { color: var(--cobalt); }
+  :is(a, button):focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
 
-  /* Header */
-  .top { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0; font-family: var(--display); font-size: 1rem; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 24px 0; }
   .top .mark { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
-  .top nav { display: flex; gap: 22px; }
-  .top nav a { color: var(--muted); text-decoration: none; }
-  .top nav a:hover { color: var(--ink); }
+  .top a.back { color: var(--muted); text-decoration: none; }
+  .top a.back:hover { color: var(--ink); }
 
-  /* Hero */
-  .hero { padding: 56px 0 88px; }
-  h1 {
-    font-family: var(--display); font-weight: 800; font-stretch: 80%;
-    font-size: clamp(3.2rem, 8.4vw, 7rem); line-height: 0.92; letter-spacing: -0.035em;
-    margin: 0 0 28px; max-width: 11em;
+  /* The deck */
+  .deck { position: relative; max-width: max(320px, calc((100vh - 230px) * 16 / 9)); margin: 0 auto; }
+  .stage {
+    position: relative; aspect-ratio: 16 / 9; width: 100%;
+    background: #10172A; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 30px 60px -30px rgba(24,32,28,.55);
+    touch-action: pan-y; user-select: none; -webkit-user-select: none;
   }
-  .lede {
-    font-family: var(--display); font-weight: 500; font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-    line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 32px; max-width: 24em;
+  .stage img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    opacity: 0; transition: opacity .35s ease; pointer-events: none;
   }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .button {
-    font-family: var(--display); font-weight: 600; font-size: 1rem;
-    display: inline-block; padding: 12px 20px; border-radius: 999px;
-    text-decoration: none; border: 2px solid var(--ink);
+  .stage img.on { opacity: 1; }
+  .stage .hit { position: absolute; top: 0; bottom: 0; width: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+  .stage .hit.prev { left: 0; cursor: w-resize; }
+  .stage .hit.next { right: 0; cursor: e-resize; }
+  .stage .hit:focus-visible { outline-offset: -6px; }
+  .stage:fullscreen { border-radius: 0; background: #000; aspect-ratio: auto; }
+
+  .controls { display: flex; align-items: center; gap: 12px; padding: 16px 0 0; }
+  .controls button {
+    font: inherit; font-weight: 600; font-size: 1rem; cursor: pointer;
+    height: 44px; min-width: 44px; padding: 0 16px; border-radius: 999px;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink);
   }
-  .button.primary { background: var(--ink); color: var(--paper); }
-  .button.secondary { color: var(--ink); }
-  .button.primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
-  .button.secondary:hover { background: var(--ink); color: var(--paper); }
+  .controls button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .controls button:disabled { opacity: .3; cursor: default; }
+  .controls .count { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+  .controls .spacer { flex: 1; }
+  .bar { height: 3px; background: var(--rule); border-radius: 3px; overflow: hidden; margin-top: 14px; }
+  .bar span { display: block; height: 100%; background: var(--cobalt); transform-origin: 0 50%; transition: transform .35s ease; }
 
-  /* Sections */
-  section { padding: 96px 0 0; }
-  h2 {
-    font-family: var(--display); font-weight: 750; font-stretch: 85%;
-    font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1; letter-spacing: -0.03em;
-    margin: 0 0 14px; max-width: 18em;
+  .thumbs { display: grid; grid-template-columns: repeat(14, 1fr); gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .thumbs button { display: block; width: 100%; padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden; opacity: .55; transition: opacity .2s; }
+  .thumbs button:hover { opacity: .9; }
+  .thumbs button[aria-current="true"] { border-color: var(--cobalt); opacity: 1; }
+  .thumbs img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
+
+  /* Contact strip */
+  .cta {
+    max-width: max(320px, calc((100vh - 230px) * 16 / 9)); margin-left: auto !important; margin-right: auto !important;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    margin: 40px 0 0; padding: 28px 32px; border-radius: 24px; background: var(--ink); color: var(--paper);
   }
-  h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
-  .section-intro { color: var(--muted); margin: 0 0 40px; }
-  .num { font-family: var(--display); font-weight: 700; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+  .cta h2 { margin: 0 0 4px; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 750; letter-spacing: -0.02em; }
+  .cta p { margin: 0; color: #C9D1CB; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .button { font-weight: 600; font-size: 1rem; display: inline-block; padding: 12px 20px; border-radius: 999px; text-decoration: none; border: 2px solid var(--paper); color: var(--paper); }
+  .button.primary { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+  .button:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
-  /* Problems, results */
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; }
-  .trio > div { border-top: 2px solid var(--ink); padding-top: 18px; }
-  .trio .num { font-size: 2.4rem; line-height: 1; display: block; margin-bottom: 14px; }
-  .trio h3 { font-size: 1.3rem; margin: 0 0 6px; }
-  .trio p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
-  .results .big { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(2.6rem, 5vw, 3.8rem); letter-spacing: -0.03em; line-height: 1; display: block; margin-bottom: 12px; }
-
-  /* Services */
-  .services { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .service { display: grid; grid-template-columns: 56px 1fr 1.15fr 170px; gap: 28px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
-  .service .num { font-size: 1.4rem; padding-top: 2px; }
-  .service h3 { font-size: 1.6rem; margin: 0 0 6px; }
-  .service .what { margin: 0; color: var(--muted); }
-  .service .detail p { margin: 0 0 12px; font-size: 1.0625rem; }
-  .service .detail ul.points { margin: 0 0 12px; padding-left: 1.1em; font-size: 1.0625rem; color: var(--muted); }
-  .service .detail ul.points li { margin-bottom: 4px; }
-  .service .detail h4 { font-family: var(--display); font-size: 1.05rem; margin: 0 0 2px; }
-  .service .detail .sub { margin: 0 0 12px; color: var(--muted); }
-  .service .note { font-family: var(--display); font-weight: 600; font-size: 0.95rem; margin: 0; }
-  .price { text-align: right; }
-  .price strong { display: block; font-family: var(--display); font-weight: 750; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.15; }
-  .price span { font-size: 0.95rem; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 14px; padding: 0; }
-  .chips li { font-family: var(--display); font-size: 0.85rem; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; background: #fff; }
-
-  /* Before and after */
-  .compare { width: 100%; border-collapse: collapse; font-size: 1.0625rem; border-top: 2px solid var(--ink); }
-  .compare th, .compare td { text-align: left; vertical-align: top; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--rule); }
-  .compare th { font-family: var(--display); font-weight: 700; font-size: 0.95rem; }
-  .compare td:nth-child(2) { color: var(--muted); }
-  .compare td:nth-child(3) { font-weight: 500; }
-  .compare td:nth-child(3)::before { content: "\2192\00a0"; color: var(--cobalt); font-family: var(--display); font-weight: 700; }
-
-  /* Process */
-  .steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: step; }
-  .steps li { counter-increment: step; }
-  .steps li::before {
-    content: counter(step); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-    background: var(--ink); color: var(--sun); font-family: var(--display); font-weight: 700; font-size: 1.2rem; margin-bottom: 18px;
-  }
-  .steps h3 { font-size: 1.3rem; margin: 0 0 6px; }
-  .steps p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
-
-  /* FAQ */
-  .faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 40px; }
-  .faq > div { background: #fff; border: 1px solid var(--rule); border-radius: 20px; padding: 26px 28px; }
-  .faq h3 { font-size: 1.25rem; margin: 0 0 8px; }
-  .faq p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
-
-  /* About */
-  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
-  .about .quals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 32px; }
-  .about .quals div { border-top: 2px solid var(--sun); padding-top: 14px; }
-  .about .quals h3 { font-size: 1.2rem; margin: 0 0 6px; }
-  .about .quals p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
-
-  /* Closing */
-  .ask { padding: 96px 0 0; }
-  .ask .card { background: var(--sun); color: var(--ink); border-radius: 28px; padding: clamp(36px, 6vw, 72px); }
-  .ask .eyebrow { color: var(--ink); }
-  .ask h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); max-width: 10em; }
-  .ask p { margin: 0 0 28px; max-width: 32em; }
-  .ask .button.secondary:hover { background: var(--ink); color: var(--sun); }
-
-  footer { padding: 48px 0 56px; color: var(--muted); font-size: 0.95rem; }
-
-  /* Scroll motion */
-  .motion :is(.hero > *, h2, .section-intro, .trio > div, .service, .compare, .steps li, .faq > div, .about .quals div, .ask .card) {
-    opacity: 0; translate: 0 24px;
-    transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1);
-    transition-delay: var(--d, 0s);
-  }
-  .motion :is(.hero > *, h2, .section-intro, .trio > div, .service, .compare, .steps li, .faq > div, .about .quals div, .ask .card).in { opacity: 1; translate: 0 0; }
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 0.95rem; }
 
   @media (max-width: 880px) {
-    .top nav { display: none; }
-    .trio, .faq { grid-template-columns: 1fr; gap: 28px; }
-    .service { grid-template-columns: 40px 1fr; gap: 10px 18px; }
-    .service .detail, .service .price { grid-column: 2; }
-    .price { text-align: left; order: -1; }
-    .service > div:nth-child(2) { order: -2; }
-    .service .num { order: -3; }
-    .steps { grid-template-columns: repeat(2, 1fr); }
-    .about { grid-template-columns: 1fr; gap: 36px; }
+    .thumbs { grid-template-columns: repeat(7, 1fr); }
+    .hint .keys { display: none; }
   }
   @media (max-width: 520px) {
-    body { font-size: 1.0625rem; }
-    .wrap { padding: 0 20px; }
-    section, .ask { padding-top: 72px; }
-    .steps, .about .quals { grid-template-columns: 1fr; }
-    .compare thead { display: none; }
-    .compare tr { display: block; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-    .compare td { display: block; padding: 2px 0; border: 0; }
-    .compare td:first-child { font-family: var(--display); font-weight: 700; }
-    .motion :is(.hero > *, h2, .section-intro, .trio > div, .service, .compare, .steps li, .faq > div, .about .quals div, .ask .card) { translate: 0 16px; }
+    .wrap { padding: 0 16px; }
+    .stage { border-radius: 10px; }
+    .thumbs { display: none; }
+    .controls .fs { display: none; }
+    .cta { padding: 24px; }
+    .actions, .actions .button { width: 100%; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage img, .bar span { transition: none; }
   }
 </style>
 </head>
@@ -186,186 +112,131 @@
 <div class="wrap">
   <header class="top">
     <a class="mark" href="./">Garrett Woodside</a>
-    <nav aria-label="Sections">
-      <a href="#services">Services</a>
-      <a href="#process">How it works</a>
-      <a href="#questions">Questions</a>
-      <a href="./">Portfolio</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="back" href="./">Portfolio &rarr;</a>
   </header>
 
   <main>
-    <div class="hero">
-      <p class="eyebrow">AI and technology integration</p>
-      <h1>Put AI to work in your business.</h1>
-      <p class="lede">Training, automation, websites, and custom AI that give your team hours back every week.</p>
-      <div class="actions">
-        <a class="button primary" href="#contact">Book a free consultation</a>
-        <a class="button secondary" href="assets/Garrett-Woodside-AI-Services.pdf">Download the brochure (PDF)</a>
+    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">AI and technology integration services</h1>
+    <div class="deck" role="region" aria-roledescription="slide deck" aria-label="AI and technology integration services">
+      <div class="stage">
+        <!-- Slide text lives in each image's alt so screen readers get the full deck. -->
+        <img class="on" src="assets/services/slide-01.jpg" alt="AI and technology integration. Put AI to work in your business. Training, automation, websites and custom AI that give your team hours back every week.">
+        <img data-src="assets/services/slide-02.jpg" alt="The opportunity: your best people spend hours on work AI can already do. 01 Re-typing and reformatting: copying numbers between spreadsheets and fixing documents by hand. 02 Marketing that slips: follow-ups and posts that always lose to the urgent work of the day. 03 The same questions: answers that already exist, buried where no one can find them.">
+        <img data-src="assets/services/slide-03.jpg" alt="Five ways to work together. Start with one afternoon, or go all the way to custom AI. 01 AI workshops, use AI inside the software you already have: from $750, half day, up to 12 people. 02 Marketing automation, AI agents that draft, send and follow up: $1,500 setup plus $300 a month. 03 Website upgrades, a modern site that answers and books 24/7: from $2,000, AI assistant included. 04 Training content, filmed lessons and onboarding software: from $1,500, first 5 lessons. 05 Custom AI systems, software built around your business and data: from $4,000 plus monthly support.">
+        <img data-src="assets/services/slide-04.jpg" alt="01 Workshops: AI workshops with the tools you already use. Hands-on, on your own files. No jargon and nothing new to buy. Excel, Word, Outlook, PowerPoint, QuickBooks, Google Workspace, Acrobat, Copilot, ChatGPT, Claude.">
+        <img data-src="assets/services/slide-05.jpg" alt="02 Marketing automation: let AI handle your marketing busywork. The newest AI assistants can draft, send and follow up for you. We set them up and teach you to run them in minutes a day. Meta Muse, Grok, Claude, ChatGPT, Copilot. Nothing goes out without your approval.">
+        <img data-src="assets/services/slide-06.jpg" alt="03 Websites: a website that books customers 24/7. Fast, modern and built to turn visitors into calls and bookings, even after hours. Modern design that fits your brand, an AI assistant that answers customers, online booking and quote requests, found by local customers on Google.">
+        <img data-src="assets/services/slide-07.jpg" alt="04 Training content: training new hires can follow on their own. We film your best people doing the job right, then turn it into lessons every new hire can follow. Step-by-step videos of key tasks, short quizzes to check understanding, progress tracking for every employee.">
+        <img data-src="assets/services/slide-08.jpg" alt="05 Custom AI systems: custom AI built for your business. Outreach engine finds prospects and writes a personal note to each one. Customer service assistant answers by chat, text or email from your real policies. Knowledge engine: your team asks, it answers from your own files. Hosted in the cloud, or privately on your own servers when your data must stay in the building.">
+        <img data-src="assets/services/slide-09.jpg" alt="Example, a home services company: a normal Monday, before and after. A lead comes in overnight: today it waits until someone checks the inbox; with AI it is answered in minutes with times to book. Quotes that never closed: usually forgotten; followed up automatically. A new technician's first week: shadows a senior tech all week; watches the lessons and asks the knowledge engine. This month's marketing: the owner writes posts late at night; drafted from a brief, approved in minutes.">
+        <img data-src="assets/services/slide-10.jpg" alt="The results: what changes for your business. Time: hours back every week, follow-ups, reports and repeat questions handled for you. Money: lower cost per task, more output from the team and software you already have. Quality: a higher standard, consistent work, faster replies and fewer mistakes.">
+        <img data-src="assets/services/slide-11.jpg" alt="Common questions: what owners ask before they start. Is my customer data safe? We use business-grade tools, set permissions carefully and offer fully private systems. Will this replace my staff? It takes the busywork off your people so they can focus on customers. My team isn't tech savvy. That's who this is for. We train on your own files, at your pace. What does it cost? The first consultation is free, and you get clear pricing before any work begins.">
+        <img data-src="assets/services/slide-12.jpg" alt="How it works: a simple process with no surprises. 1 Assess: we see how your team works today and where time is lost. 2 Plan: a short, prioritized plan with clear pricing; you pick the start. 3 Build and train: we set it up and train your people until it sticks. 4 Support: check-ins and updates as the technology improves.">
+        <img data-src="assets/services/slide-13.jpg" alt="Who you'll work with: a builder who also knows how to teach. Technology only pays off when people actually use it. I bring both sides: the skill to build it and the patience to make it click. Builds real AI software: designs and ships his own iPhone and Apple Watch apps. Teaches every week: leads college math labs at Austin Peay State University. Makes tech approachable: helps Best Buy customers of every age try Meta's AI glasses. Software engineer: studied at Austin Peay State University.">
+        <img data-src="assets/services/slide-14.jpg" alt="Free consultation: let's find your first hour back. I'll learn how your team works and leave you with three tasks AI can take off your plate, whether or not you hire me. 714-400-6104. Garrett Woodside.">
+        <button class="hit prev" type="button" aria-label="Previous slide"></button>
+        <button class="hit next" type="button" aria-label="Next slide"></button>
       </div>
+
+      <div class="controls">
+        <button class="prev-btn" type="button" aria-label="Previous slide">&larr;</button>
+        <span class="count" aria-live="polite">1 / 14</span>
+        <button class="next-btn" type="button" aria-label="Next slide">&rarr;</button>
+        <span class="spacer"></span>
+        <button class="fs" type="button" hidden>Full screen</button>
+      </div>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <ol class="thumbs" aria-label="Jump to slide"></ol>
+      <p class="hint">Click, tap, or swipe the slide to move through it<span class="keys">, or use the arrow keys</span>.</p>
     </div>
 
-    <section aria-labelledby="why-title">
-      <p class="eyebrow">The opportunity</p>
-      <h2 id="why-title">Your best people spend hours on work AI can already do.</h2>
-      <div class="trio">
-        <div><span class="num">01</span><h3>Re-typing and reformatting</h3><p>Copying numbers between spreadsheets and fixing documents by hand.</p></div>
-        <div><span class="num">02</span><h3>Marketing that slips</h3><p>Follow-ups and posts that always lose to the urgent work of the day.</p></div>
-        <div><span class="num">03</span><h3>The same questions</h3><p>Answers that already exist, buried where no one can find them.</p></div>
+    <div class="cta" id="contact">
+      <div>
+        <h2>Book a free consultation.</h2>
+        <p>Three tasks AI can take off your plate, whether or not you hire me.</p>
       </div>
-    </section>
-
-    <section id="services" aria-labelledby="services-title">
-      <p class="eyebrow">Five ways to work together</p>
-      <h2 id="services-title">Start with one afternoon, or go all the way to custom AI.</h2>
-      <p class="section-intro measure">Every engagement starts with a free consultation, and you get clear pricing before any work begins.</p>
-      <ol class="services">
-        <li class="service">
-          <span class="num">01</span>
-          <div><h3>AI workshops</h3><p class="what">Use AI inside the software you already have.</p></div>
-          <div class="detail">
-            <p>Hands-on, on your own files. No jargon and nothing new to buy.</p>
-            <ul class="chips" aria-label="Tools covered"><li>Excel</li><li>Word</li><li>Outlook</li><li>PowerPoint</li><li>QuickBooks</li><li>Google Workspace</li><li>Acrobat</li><li>Copilot</li><li>ChatGPT</li><li>Claude</li></ul>
-          </div>
-          <p class="price"><strong>From $750</strong><span>Half day, up to 12 people</span></p>
-        </li>
-        <li class="service">
-          <span class="num">02</span>
-          <div><h3>Marketing automation</h3><p class="what">AI agents that draft, send, and follow up.</p></div>
-          <div class="detail">
-            <p>The newest AI assistants can draft, send, and follow up for you. I set them up and teach you to run them in minutes a day.</p>
-            <ul class="chips" aria-label="Tools used"><li>Meta Muse</li><li>Grok</li><li>Claude</li><li>ChatGPT</li><li>Copilot</li></ul>
-            <p class="note">Nothing goes out without your approval.</p>
-          </div>
-          <p class="price"><strong>$1,500 setup</strong><span>+ $300 a month</span></p>
-        </li>
-        <li class="service">
-          <span class="num">03</span>
-          <div><h3>Website upgrades</h3><p class="what">A modern site that answers and books customers 24/7.</p></div>
-          <div class="detail">
-            <p>Fast, modern, and built to turn visitors into calls and bookings, even after hours.</p>
-            <ul class="points"><li>Modern design that fits your brand</li><li>An AI assistant that answers customers</li><li>Online booking and quote requests</li><li>Found by local customers on Google</li></ul>
-          </div>
-          <p class="price"><strong>From $2,000</strong><span>AI assistant included</span></p>
-        </li>
-        <li class="service">
-          <span class="num">04</span>
-          <div><h3>Training content</h3><p class="what">Filmed lessons and onboarding new hires can follow on their own.</p></div>
-          <div class="detail">
-            <p>I film your best people doing the job right, then turn it into lessons every new hire can follow.</p>
-            <ul class="points"><li>Step-by-step videos of key tasks</li><li>Short quizzes to check understanding</li><li>Progress tracking for every employee</li></ul>
-          </div>
-          <p class="price"><strong>From $1,500</strong><span>First 5 lessons</span></p>
-        </li>
-        <li class="service">
-          <span class="num">05</span>
-          <div><h3>Custom AI systems</h3><p class="what">Software built around your business and your data.</p></div>
-          <div class="detail">
-            <h4>Outreach engine</h4><p class="sub">Finds prospects and writes a personal note to each one.</p>
-            <h4>Customer service assistant</h4><p class="sub">Answers by chat, text, or email from your real policies.</p>
-            <h4>Knowledge engine</h4><p class="sub">Your team asks, and it answers from your own files, with the source.</p>
-            <p class="note">Hosted in the cloud, or privately on your own servers when your data must stay in the building.</p>
-          </div>
-          <p class="price"><strong>From $4,000</strong><span>+ monthly support</span></p>
-        </li>
-      </ol>
-    </section>
-
-    <section aria-labelledby="example-title">
-      <p class="eyebrow">Example: a home services company</p>
-      <h2 id="example-title">A normal Monday, before and after.</h2>
-      <p class="section-intro measure">What the week looks like for a typical local service business once AI is in place.</p>
-      <table class="compare">
-        <thead><tr><th scope="col">The task</th><th scope="col">Today</th><th scope="col">With AI in place</th></tr></thead>
-        <tbody>
-          <tr><td>A lead comes in overnight</td><td>Waits until someone checks the inbox</td><td>Answered in minutes with times to book</td></tr>
-          <tr><td>Quotes that never closed</td><td>Usually forgotten</td><td>Followed up automatically</td></tr>
-          <tr><td>A new technician's first week</td><td>Shadows a senior tech all week</td><td>Watches the lessons and asks the knowledge engine</td></tr>
-          <tr><td>This month's marketing</td><td>The owner writes posts late at night</td><td>Drafted from a brief, approved in minutes</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section aria-labelledby="results-title">
-      <p class="eyebrow">The results</p>
-      <h2 id="results-title">What changes for your business.</h2>
-      <div class="trio results">
-        <div><span class="big">Time</span><h3>Hours back every week</h3><p>Follow-ups, reports, and repeat questions handled for you.</p></div>
-        <div><span class="big">Money</span><h3>Lower cost per task</h3><p>More output from the team and software you already have.</p></div>
-        <div><span class="big">Quality</span><h3>A higher standard</h3><p>Consistent work, faster replies, and fewer mistakes.</p></div>
-      </div>
-    </section>
-
-    <section id="process" aria-labelledby="process-title">
-      <p class="eyebrow">How it works</p>
-      <h2 id="process-title">A simple process with no surprises.</h2>
-      <ol class="steps">
-        <li><h3>Assess</h3><p>I see how your team works today and where time is lost.</p></li>
-        <li><h3>Plan</h3><p>A short, prioritized plan with clear pricing. You pick where to start.</p></li>
-        <li><h3>Build and train</h3><p>I set it up and train your people until it sticks.</p></li>
-        <li><h3>Support</h3><p>Check-ins and updates as the technology improves.</p></li>
-      </ol>
-    </section>
-
-    <section id="questions" aria-labelledby="faq-title">
-      <p class="eyebrow">Common questions</p>
-      <h2 id="faq-title">What owners ask before they start.</h2>
-      <div class="faq">
-        <div><h3>Is my customer data safe?</h3><p>I use business-grade tools, set permissions carefully, and offer fully private systems.</p></div>
-        <div><h3>Will this replace my staff?</h3><p>It takes the busywork off your people so they can focus on customers.</p></div>
-        <div><h3>My team isn't tech savvy.</h3><p>That's who this is for. Training happens on your own files, at your pace.</p></div>
-        <div><h3>What does it cost?</h3><p>The first consultation is free, and you get clear pricing before any work begins.</p></div>
-      </div>
-    </section>
-
-    <section aria-labelledby="about-title">
-      <div class="about">
-        <div>
-          <p class="eyebrow">Who you'll work with</p>
-          <h2 id="about-title">A builder who also knows how to teach.</h2>
-          <p class="measure">Technology only pays off when people actually use it. I bring both sides: the skill to build it and the patience to make it click. <a href="./">See my portfolio</a>.</p>
-        </div>
-        <div class="quals">
-          <div><h3>Builds real AI software</h3><p>Designs and ships his own iPhone and Apple Watch apps, with 10,000+ downloads.</p></div>
-          <div><h3>Teaches every week</h3><p>Leads college math labs at Austin Peay State University.</p></div>
-          <div><h3>Makes tech approachable</h3><p>Helps Best Buy customers of every age try Meta's AI glasses.</p></div>
-          <div><h3>Software engineer</h3><p>Computer science at Austin Peay State University, 3.9 GPA.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="ask" id="contact">
-      <div class="card">
-        <p class="eyebrow">Free consultation</p>
-        <h2>Let's find your first hour back.</h2>
-        <p>I'll learn how your team works and leave you with three tasks AI can take off your plate, whether or not you hire me.</p>
-        <div class="actions">
-          <a class="button primary" href="tel:+17144006104">Call 714-400-6104</a>
-          <a class="button secondary" href="mailto:garrettiswoodside@gmail.com?subject=Free%20AI%20consultation">Email me</a>
-        </div>
+      <div class="actions">
+        <a class="button primary" href="tel:+17144006104">Call 714-400-6104</a>
+        <a class="button" href="mailto:garrettiswoodside@gmail.com?subject=Free%20AI%20consultation">Email me</a>
+        <a class="button" href="assets/Garrett-Woodside-AI-Services.pdf">Download PDF</a>
       </div>
     </div>
   </main>
 
-  <footer>
-    <p>Garrett Woodside · AI and technology integration · Clarksville, Tennessee</p>
-  </footer>
+  <footer>Garrett Woodside · AI and technology integration · Clarksville, Tennessee</footer>
 </div>
 <script>
 (() => {
-  if (!document.documentElement.classList.contains('motion')) return;
-  const targets = document.querySelectorAll('.hero > *, h2, .section-intro, .trio > div, .service, .compare, .steps li, .faq > div, .about .quals div, .ask .card');
-  const reveal = new IntersectionObserver((entries) => {
-    let i = 0;
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      e.target.style.setProperty('--d', Math.min(i++, 5) * 0.08 + 's');
-      e.target.classList.add('in');
-      reveal.unobserve(e.target);
-    }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  targets.forEach((t) => reveal.observe(t));
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll('img')];
+  const count = document.querySelector('.count');
+  const bar = document.querySelector('.bar span');
+  const prevBtn = document.querySelector('.prev-btn');
+  const nextBtn = document.querySelector('.next-btn');
+  const thumbs = document.querySelector('.thumbs');
+  const fs = document.querySelector('.fs');
+  const n = slides.length;
+  let i = 0;
+
+  const load = (k) => { const img = slides[k]; if (img && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
+
+  slides.forEach((img, k) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Slide ' + (k + 1));
+    const t = document.createElement('img');
+    t.src = (img.src || img.dataset.src).replace('slide-', 'thumb-'); t.alt = ''; t.loading = 'lazy';
+    b.append(t);
+    b.addEventListener('click', () => go(k));
+    li.append(b);
+    thumbs.append(li);
+  });
+  const thumbBtns = [...thumbs.querySelectorAll('button')];
+
+  function go(k, push = true) {
+    i = Math.max(0, Math.min(n - 1, k));
+    [i, i + 1, i - 1, i + 2].forEach(load);
+    slides.forEach((s, j) => s.classList.toggle('on', j === i));
+    count.textContent = (i + 1) + ' / ' + n;
+    bar.style.transform = 'scaleX(' + ((i + 1) / n) + ')';
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === n - 1;
+    thumbBtns.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    if (push) history.replaceState(null, '', i ? '#' + (i + 1) : location.pathname);
+  }
+
+  stage.querySelector('.hit.prev').addEventListener('click', () => go(i - 1));
+  stage.querySelector('.hit.next').addEventListener('click', () => go(i + 1));
+  prevBtn.addEventListener('click', () => go(i - 1));
+  nextBtn.addEventListener('click', () => go(i + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(n - 1);
+  });
+
+  // Swipe
+  let x0 = null, y0 = null;
+  stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  if (document.fullscreenEnabled) {
+    fs.hidden = false;
+    fs.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen());
+    document.addEventListener('fullscreenchange', () => { fs.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+  }
+
+  const start = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(start) ? start - 1 : 0, false);
 })();
 </script>
 </body>
