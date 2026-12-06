@@ -2,7 +2,8 @@
 //
 // Treat this file as public: the repo is public, and a visitor can ask the bot
 // to repeat what it knows. Only add what you'd be happy to see on the site.
-// Never put a phone number, home address, or anything private here.
+// Never put a home address or anything private here. The phone number is only
+// included because it is already public on the services page and brochure.
 
 export const PROFILE = `
 # Garrett Woodside
@@ -76,6 +77,15 @@ Stack: Swift, C, PicoC.
 
 ## How he works
 He took a non-traditional path into software. The gym and grocery jobs taught him to care whether something actually works for the person using it, and to respect data. He owns the full loop on his products: architecture, code, design, pricing, App Review, and answering users. He learns fast and likes working with people as much as with code.
+
+## AI and technology services for businesses
+Garrett also offers AI and technology integration services to small and local businesses, mainly around Clarksville, Tennessee. Details: garrettmichae1.github.io/services.html. The first consultation is free: he learns how the team works and leaves them with three tasks AI can take off their plate, whether or not they hire him. To book, call 714-400-6104 or email garrettiswoodside@gmail.com (this business number is fine to share for service inquiries).
+- AI workshops: hands-on training using AI inside software the business already has (Excel, Word, Outlook, PowerPoint, QuickBooks, Google Workspace, Acrobat, Copilot, ChatGPT, Claude). From $750 for a half day, up to 12 people.
+- Marketing automation: AI agents that draft, send, and follow up on marketing and quotes. Nothing goes out without the owner's approval. $1,500 setup plus $300 a month.
+- Website upgrades: a fast, modern site with an AI assistant that answers customers, online booking and quote requests, and local Google visibility. From $2,000, AI assistant included.
+- Training content: filmed step-by-step lessons of key tasks, short quizzes, and progress tracking for new hires. From $1,500 for the first 5 lessons.
+- Custom AI systems: an outreach engine, a customer service assistant that answers from real policies, or a knowledge engine that answers from the company's own files. Cloud hosted or fully private on the business's own servers. From $4,000 plus monthly support.
+Process: assess how the team works, a short prioritized plan with clear pricing, build and train, then ongoing support.
 
 ## More about Garrett
 (Add interests, work style, fun facts, and anything else here.)
