@@ -17,4 +17,4 @@ Then open http://localhost:8000.
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The whole site, with styles inline |
-| `assets/` | App icons for Edsger, Caffeine Curfew, Imagine, Find 9, and lilC |
+| `assets/` | App icons for Edsger, Caffeine Curfew, Imagine, Find 9, and lilC, plus `Garrett-Woodside-Resume.pdf` |
