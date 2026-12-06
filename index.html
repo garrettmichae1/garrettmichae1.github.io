@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garrett Woodside | Software Engineer</title>
+<meta name="description" content="Garrett Woodside builds and ships iOS and AI products. Computer science student at Austin Peay State University with apps on the App Store.">
+<meta property="og:title" content="Garrett Woodside | Software Engineer">
+<meta property="og:description" content="I build software people pay for, and I ship it myself.">
+<meta property="og:image" content="https://garrettmichae1.github.io/assets/edsger.png">
+<link rel="icon" href="assets/edsger.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3F5F1;
+    --ink: #18201C;
+    --muted: #56615A;
+    --rule: #D3DAD3;
+    --cobalt: #2446E0;
+    --sun: #F2C230;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Newsreader", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.1875rem;
+    line-height: 1.62;
+    font-optical-sizing: auto;
+  }
+  a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, .button:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .measure { max-width: 34em; }
+
+  /* Header */
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 28px 0; font-family: var(--display); font-size: 1rem;
+  }
+  .top .mark { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .top nav { display: flex; gap: 22px; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 56px 0 88px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: end; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-stretch: 80%;
+    font-size: clamp(3.4rem, 9vw, 7.6rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    margin: 0 0 28px;
+  }
+  .lede {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+    max-width: 22em;
+  }
+  .hero p.intro { margin: 0 0 32px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .button {
+    font-family: var(--display); font-weight: 600; font-size: 1rem;
+    display: inline-block; padding: 12px 20px; border-radius: 999px;
+    text-decoration: none; border: 2px solid var(--ink);
+  }
+  .button.primary { background: var(--ink); color: var(--paper); }
+  .button.secondary { color: var(--ink); }
+  .button.primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+  .button.secondary:hover { background: var(--ink); color: var(--paper); }
+
+  /* The shelf: the one memorable thing */
+  .shelf { margin: 0; }
+  .shelf ul {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .shelf li { text-align: center; }
+  .shelf li:nth-child(4) { grid-column: 1 / span 1; transform: translateX(55%); }
+  .shelf li:nth-child(5) { transform: translateX(55%); }
+  .shelf img {
+    width: 100%; max-width: 132px; aspect-ratio: 1; display: block; margin: 0 auto 8px;
+    border-radius: 23%;
+    box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 14px 28px -14px rgba(24,32,28,.45);
+  }
+  .shelf span { font-family: var(--display); font-size: 0.875rem; color: var(--muted); }
+  .shelf figcaption { margin-top: 26px; font-size: 1rem; color: var(--muted); text-align: center; font-style: italic; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shelf li { animation: land .7s cubic-bezier(.2,.9,.3,1.2) both; }
+    .shelf li:nth-child(2) { animation-delay: .08s; }
+    .shelf li:nth-child(3) { animation-delay: .16s; }
+    .shelf li:nth-child(4) { animation-delay: .24s; }
+    .shelf li:nth-child(5) { animation-delay: .32s; }
+    @keyframes land { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+  }
+
+  /* Numbers strip */
+  .facts { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .facts dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
+  .facts div { padding: 22px 20px 22px 0; }
+  .facts dt { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.1; }
+  .facts dd { margin: 4px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.4; }
+
+  /* Sections */
+  section { padding: 96px 0 0; }
+  h2 {
+    font-family: var(--display); font-weight: 750; font-stretch: 85%;
+    font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1; letter-spacing: -0.03em;
+    margin: 0 0 14px;
+  }
+  .section-intro { color: var(--muted); margin: 0 0 40px; }
+
+  /* App rows */
+  .apps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .app {
+    display: grid; grid-template-columns: 88px 1fr 1fr; gap: 28px;
+    padding: 32px 0; border-bottom: 1px solid var(--rule);
+  }
+  .app img { width: 88px; height: 88px; border-radius: 23%; }
+  .app h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.15; }
+  .app .what { margin: 0 0 12px; }
+  .app .proof { font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: var(--ink); margin: 0; }
+  .app .detail p { margin: 0 0 12px; color: var(--muted); font-size: 1.0625rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 14px; padding: 0; }
+  .stack li { font-family: var(--display); font-size: 0.85rem; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; background: #fff; }
+  .links { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--display); font-size: 1rem; font-weight: 600; }
+
+  /* Repos */
+  .repos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; border-top: 1px solid var(--rule); }
+  .repo { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .repo h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .repo h3 a { color: var(--ink); text-decoration: none; }
+  .repo h3 a:hover { color: var(--cobalt); text-decoration: underline; }
+  .repo .lang { font-family: var(--display); font-size: 0.9rem; color: var(--cobalt); font-weight: 600; margin: 0 0 8px; }
+  .repo p { margin: 0; font-size: 1.0625rem; color: var(--muted); }
+
+  /* Timeline: a real sequence */
+  .road { list-style: none; margin: 0; padding: 0; position: relative; }
+  .road::before { content: ""; position: absolute; left: 86px; top: 10px; bottom: 10px; width: 2px; background: var(--rule); }
+  .road li { display: grid; grid-template-columns: 70px 1fr; gap: 40px; padding: 0 0 36px; position: relative; }
+  .road li::before {
+    content: ""; position: absolute; left: 80px; top: 9px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--paper); border: 3px solid var(--ink);
+  }
+  .road li.now::before { background: var(--sun); border-color: var(--ink); }
+  .road .year { font-family: var(--display); font-weight: 700; font-size: 1.15rem; padding-top: 2px; }
+  .road h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .road p { margin: 0; color: var(--muted); max-width: 36em; }
+
+  /* Closing */
+  .ask { padding: 96px 0 0; }
+  .ask .card {
+    background: var(--ink); color: var(--paper); border-radius: 28px;
+    padding: clamp(36px, 6vw, 72px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end;
+  }
+  .ask h2 { color: var(--paper); }
+  .ask p { color: #C9D1CB; margin: 0 0 14px; }
+  .ask a { color: var(--sun); }
+  .ask .button.primary { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+  .ask .button.primary:hover { background: var(--paper); border-color: var(--paper); }
+  .ask .button.secondary { color: var(--paper); border-color: var(--paper); }
+  .ask .button.secondary:hover { background: var(--paper); color: var(--ink); }
+  .ask ul { list-style: none; padding: 0; margin: 0; font-family: var(--display); font-size: 1.05rem; }
+  .ask li { padding: 10px 0; border-bottom: 1px solid #34403A; }
+  .ask li:last-child { border-bottom: 0; }
+
+  footer { padding: 48px 0 56px; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 24px; }
+    .shelf ul { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .shelf li:nth-child(4), .shelf li:nth-child(5) { transform: none; grid-column: auto; }
+    .shelf span { font-size: 0.75rem; }
+    .facts dl { grid-template-columns: repeat(2, 1fr); }
+    .app { grid-template-columns: 64px 1fr; gap: 18px; }
+    .app img { width: 64px; height: 64px; }
+    .app .detail { grid-column: 2; }
+    .repos { grid-template-columns: 1fr; }
+    .ask .card { grid-template-columns: 1fr; }
+    .top nav { display: none; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 1.0625rem; }
+    .wrap { padding: 0 20px; }
+    .road::before { left: 62px; }
+    .road li { grid-template-columns: 48px 1fr; gap: 34px; }
+    .road li::before { left: 56px; }
+    section, .ask { padding-top: 72px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">Garrett Woodside</a>
+    <nav aria-label="Sections">
+      <a href="#apps">Apps</a>
+      <a href="#code">Code</a>
+      <a href="#story">Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Garrett<br>Woodside</h1>
+        <p class="lede">I build software people pay for, and I ship it myself.</p>
+        <p class="intro measure">I'm a software engineer finishing a computer science degree at Austin Peay State University. On my own, I've designed, built, and launched iPhone and Apple Watch apps that run AI right on the device. Before any of that, I was managing a gym and ordering dairy for a grocery store. Those jobs taught me to care whether something actually works for the person using it, and that is still how I build.</p>
+        <div class="actions">
+          <a class="button primary" href="#apps">See what I've shipped</a>
+          <a class="button secondary" href="mailto:garrettiswoodside@gmail.com">Email me</a>
+        </div>
+      </div>
+      <figure class="shelf">
+        <ul>
+          <li><img src="assets/edsger.png" alt="Edsger app icon"><span>Edsger</span></li>
+          <li><img src="assets/caffeine.png" alt="Caffeine Curfew app icon"><span>Caffeine Curfew</span></li>
+          <li><img src="assets/imagine.png" alt="Imagine app icon"><span>Imagine</span></li>
+          <li><img src="assets/find9.png" alt="Find 9 app icon"><span>Find 9</span></li>
+          <li><img src="assets/lilc.png" alt="lilC app icon"><span>lilC</span></li>
+        </ul>
+        <figcaption>Five apps. Designed, coded, and shipped by one person.</figcaption>
+      </figure>
+    </div>
+
+    <div class="facts">
+      <dl>
+        <div><dt>10,000+</dt><dd>App Store downloads</dd></div>
+        <div><dt>200+</dt><dd>paying Pro subscribers</dd></div>
+        <div><dt>5.0 and 4.6</dt><dd>star ratings on Edsger and Caffeine Curfew</dd></div>
+        <div><dt>3.9</dt><dd>GPA in computer science, Dean's List</dd></div>
+      </dl>
+    </div>
+
+    <section id="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">Apps I've shipped</h2>
+      <p class="section-intro measure">Every one of these went from an idea to a real product in people's hands, with me writing the code, designing the screens, setting the price, and answering the users.</p>
+      <ul class="apps">
+        <li class="app">
+          <img src="assets/edsger.png" alt="">
+          <div>
+            <h3>Edsger</h3>
+            <p class="what">A private AI assistant and coding workspace for iPhone. Chat is free, unlimited, and works offline with no account.</p>
+            <p class="proof">5.0 stars on the App Store</p>
+          </div>
+          <div class="detail">
+            <p>Local models (Qwen3.5 4B and LFM2.5 1.2B) run on the phone, and a router sends harder work to DeepSeek, OpenAI, or Claude only when it helps. You can write and run C, Python, JavaScript, and Lua locally, and a coding agent edits your project with restore points. Pro plans run $9.99 to $24.99 a month, with a bring your own key option.</p>
+            <ul class="stack"><li>Swift</li><li>On device LLMs</li><li>C</li><li>Go</li><li>StoreKit</li></ul>
+            <div class="links"><a href="https://edsger.app">edsger.app</a><a href="https://apps.apple.com/app/id6806824902">App Store</a><a href="https://github.com/garrettmichae1/Edsger">Source</a></div>
+          </div>
+        </li>
+        <li class="app">
+          <img src="assets/caffeine.png" alt="">
+          <div>
+            <h3>Caffeine Curfew</h3>
+            <p class="what">An iPhone and Apple Watch app that tells you when your caffeine will clear before bed.</p>
+            <p class="proof">4.6 stars across 30+ reviews</p>
+          </div>
+          <div class="detail">
+            <p>It sums a half life decay curve across every drink you log and predicts the earliest time you can sleep without caffeine in the way. Leo, an AI sleep coach, explains the numbers. I also open sourced an MCP server that runs the same math for AI assistants.</p>
+            <ul class="stack"><li>SwiftUI</li><li>watchOS</li><li>WidgetKit</li><li>Python</li><li>MCP</li></ul>
+            <div class="links"><a href="https://apps.apple.com/us/app/caffeine-curfew-caffeine-log/id6757022559">App Store</a><a href="https://github.com/garrettmichae1/CaffeineCurfewMCPServer">MCP server</a></div>
+          </div>
+        </li>
+        <li class="app">
+          <img src="assets/imagine.png" alt="">
+          <div>
+            <h3>Imagine: Kids Coloring Book</h3>
+            <p class="what">A kid says what they want to color, and Imagine turns it into a clean page they can color on screen.</p>
+            <p class="proof">Built for ages 3 to 10</p>
+          </div>
+          <div class="detail">
+            <p>AI image generation produces the line art, and PencilKit handles drawing with Apple Pencil or a finger. A sister app, Imagine: Word Search, builds themed puzzles from any subject and plays on Apple Watch.</p>
+            <ul class="stack"><li>SwiftUI</li><li>SwiftData</li><li>PencilKit</li><li>StoreKit 2</li></ul>
+            <div class="links"><a href="https://apps.apple.com/us/app/imagine-coloring-for-kids/id6762320485">App Store</a></div>
+          </div>
+        </li>
+        <li class="app">
+          <img src="assets/find9.png" alt="">
+          <div>
+            <h3>Find 9</h3>
+            <p class="what">A math puzzle game. Start with a random number and reach 9 in as few operations as you can.</p>
+            <p class="proof">Every level is guaranteed solvable</p>
+          </div>
+          <div class="detail">
+            <p>Levels are generated by walking backward from 9, so the game never hands you a puzzle without an answer. It came straight out of teaching algebra labs.</p>
+            <ul class="stack"><li>SwiftUI</li><li>SwiftData</li><li>Procedural generation</li></ul>
+            <div class="links"><a href="https://apps.apple.com/us/app/find-9/id6756576900">App Store</a><a href="https://github.com/garrettmichae1/Find9">Source</a></div>
+          </div>
+        </li>
+        <li class="app">
+          <img src="assets/lilc.png" alt="">
+          <div>
+            <h3>lilC</h3>
+            <p class="what">A free way to learn C on iPhone. Write a program, press Run, and it runs on the phone.</p>
+            <p class="proof">No server, no SSH, no cloud compiler</p>
+          </div>
+          <div class="detail">
+            <p>A PicoC interpreter is embedded in the app, so student code runs locally. Errors jump you to the line that caused them, and the lessons stay free for students and teachers.</p>
+            <ul class="stack"><li>Swift</li><li>C</li><li>PicoC interpreter</li></ul>
+            <div class="links"><a href="https://github.com/garrettmichae1/lilc">Source</a></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="code" aria-labelledby="code-title">
+      <h2 id="code-title">Code you can read</h2>
+      <p class="section-intro measure">Open source work across backend, systems, and AI tooling. Each repo has a README that explains what it does and how to run it.</p>
+      <div class="repos">
+        <article class="repo">
+          <h3><a href="https://github.com/garrettmichae1/dolphin-backend">dolphin-backend</a></h3>
+          <p class="lang">Python</p>
+          <p>A stateless inference service for a self hosted model, exposed through an OpenAI compatible chat endpoint with streaming and a separate API key per product.</p>
+        </article>
+        <article class="repo">
+          <h3><a href="https://github.com/garrettmichae1/spanish321">spanish321</a></h3>
+          <p class="lang">Rust, Tauri 2, React, SQLite</p>
+          <p>A calm, fully offline Spanish course for desktop with 60 units, 903 flashcards, and 735 quiz questions, all written and structured by hand.</p>
+        </article>
+        <article class="repo">
+          <h3><a href="https://github.com/garrettmichae1/tooling-server">tooling-server</a></h3>
+          <p class="lang">Go</p>
+          <p>The local tool service behind Edsger. 39 single call utilities that run in process on the Go standard library, with no network calls and no stored user data.</p>
+        </article>
+        <article class="repo">
+          <h3><a href="https://github.com/garrettmichae1/simple-jack">simple-jack</a></h3>
+          <p class="lang">TypeScript, React, Canvas</p>
+          <p>A linear algebra studio with exact arithmetic. Enter a matrix and scrub through every row operation on a timeline next to a procedural sculpture.</p>
+        </article>
+        <article class="repo">
+          <h3><a href="https://github.com/garrettmichae1/openkin">openkin</a></h3>
+          <p class="lang">Python, TypeScript</p>
+          <p>An open source family archive that saves family stories as sourced, queryable records that descendants can actually trust.</p>
+        </article>
+        <article class="repo">
+          <h3><a href="https://github.com/garrettmichae1/CaffeineCurfewMCPServer">CaffeineCurfewMCPServer</a></h3>
+          <p class="lang">Python, MCP</p>
+          <p>A Model Context Protocol server that tracks caffeine decay and predicts a safe bedtime, so any AI assistant can answer the question.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" aria-labelledby="story-title">
+      <h2 id="story-title">How I got here</h2>
+      <p class="section-intro measure">I didn't take the straight path into software. Every job on the way taught me something I still use.</p>
+      <ol class="road">
+        <li>
+          <span class="year">2020</span>
+          <div><h3>Assistant manager, Planet Fitness</h3><p>Huntington Beach, California. I tracked enrollment, retention, and operations numbers and learned how a business actually runs day to day.</p></div>
+        </li>
+        <li>
+          <span class="year">2022</span>
+          <div><h3>Dairy inventory, Pavilions</h3><p>Newport Beach, California. I ordered perishables from sales velocity, seasonal demand, and expiration dates. Get it wrong and product ends up in the trash, so I learned to respect the data.</p></div>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <div><h3>Computer science at Austin Peay</h3><p>Clarksville, Tennessee. I went back to school, made the Dean's List, and started leading supplemental instruction labs: 8 a week, 30+ students each, and 150+ students tutored in Java, data structures, SQL, and calculus.</p></div>
+        </li>
+        <li>
+          <span class="year">2025</span>
+          <div><h3>Shipped my first app</h3><p>Caffeine Curfew went live on the App Store, and the next apps followed. I learned pricing, App Review, and how to read a one star review without taking it personally.</p></div>
+        </li>
+        <li class="now">
+          <span class="year">2026</span>
+          <div><h3>Edsger, and AI on the device</h3><p>I built an iPhone app that runs language models locally and only reaches for the cloud when it has to. I also joined 2020 Companies as a Meta Specialist, selling Ray-Ban Meta glasses and Meta Quest at Best Buy and training store teams to demo them.</p></div>
+        </li>
+        <li>
+          <span class="year">2027</span>
+          <div><h3>Graduating in June</h3><p>B.S. in Computer Science with a minor in Mathematics. Ready for the next team.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="ask" id="contact">
+      <div class="card">
+        <div>
+          <h2>Let's build something.</h2>
+          <p class="measure">I'm looking for product engineering, mobile, and AI engineering roles, including internships and new grad positions for 2027. I learn fast, I own outcomes, and I like working with people as much as I like working with code.</p>
+          <div class="actions">
+            <a class="button primary" href="mailto:garrettiswoodside@gmail.com">Email me</a>
+            <a class="button secondary" href="https://github.com/garrettmichae1">GitHub</a>
+          </div>
+        </div>
+        <ul aria-label="Contact details">
+          <li><a href="mailto:garrettiswoodside@gmail.com">garrettiswoodside@gmail.com</a></li>
+          <li><a href="https://github.com/garrettmichae1">github.com/garrettmichae1</a></li>
+          <li><a href="https://www.linkedin.com/in/garrettwoodside/">LinkedIn</a></li>
+          <li>Clarksville, Tennessee</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Designed and built by Garrett Woodside. Hosted on GitHub Pages.</p>
+  </footer>
+</div>
+</body>
+</html>
