@@ -38,7 +38,7 @@ A private AI assistant and coding workspace for iPhone. Chat is free, unlimited,
 - Pro plans cost $9.99 to $24.99 a month, plus a bring-your-own-key option that lets power users pay for their own API usage and protects margins.
 - Stack: Swift, on-device LLMs, C, Go, StoreKit. Site: edsger.app.
 
-### Caffeine Curfew (iPhone and Apple Watch), 4.6 stars on the App Store
+### Caffeine Curfew (iPhone and Apple Watch), 4.6 stars across 30+ ratings worldwide (31 total)
 Tells you when your caffeine will clear before bed. Sums a half-life decay curve across every drink you log and predicts the earliest time you can sleep. Leo, an AI sleep coach, explains the numbers. Python/SQLite backend with per-user isolated data for long-term trends and warnings. He also open sourced an MCP server that runs the same math for AI assistants. Version 2.0 added friends, shared streaks, head-to-head challenges, barcode scanning, Apple Health, widgets, and Live Activities. His first app, launched in 2025.
 Stack: SwiftUI, watchOS, WidgetKit, Python, MCP.
 
