@@ -76,7 +76,7 @@ Stack: Swift, C, PicoC.
 - Product: pricing and unit economics, KPI and funnel analysis, user feedback loops
 
 ## Work history
-- 2026 to present: Meta Specialist at 2020 Companies, representing Meta (started October 2026). Sells Meta Quest headsets and Ray-Ban Meta glasses at Best Buy, trains Best Buy associates on positioning and live demos, and tracks floor engagement and conversion KPIs.
+- 2026 to present: Meta Specialist at 2020 Companies, representing Meta (started October 2026). Contracted on Meta's behalf to teach Best Buy employees how Meta's AI glasses work and how to demo them, including Ray-Ban Meta and the new Meta Adventurer. Also sells Meta Quest headsets and Meta glasses at Best Buy, trains Best Buy associates on positioning and live demos, and tracks floor engagement and conversion KPIs.
 - 2024 to present: Supplemental Math Instructor at Austin Peay. Leads 8 supplemental instruction labs a week with 30+ students each. Has tutored 150+ students in Java, data structures, SQL, and calculus.
 - 2022 to 2024: Dairy inventory and supply chain at Pavilions, Newport Beach, California. Forecast perishable orders from sales velocity, seasonal demand, and expiration dates to reduce waste.
 - 2020 to 2022: Assistant Manager at Planet Fitness, Huntington Beach, California. Tracked enrollment, retention, and operations KPIs.
