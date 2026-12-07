@@ -158,6 +158,9 @@
   .app .what { margin: 0 0 12px; }
   .app .proof { font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: var(--ink); margin: 0; }
   .app .detail p { margin: 0 0 12px; color: var(--muted); font-size: 1.0625rem; }
+  .app-photo { grid-column: 2 / -1; margin: 4px 0 0; max-width: 560px; }
+  .app .app-photo img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 24px 40px -24px rgba(24,32,28,.5); }
+  .app-photo figcaption { margin-top: 10px; font-size: 0.95rem; color: var(--muted); font-style: italic; }
   .links { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--display); font-size: 1rem; font-weight: 600; }
 
   /* Repos */
@@ -210,6 +213,7 @@
     .app { grid-template-columns: 64px 1fr; gap: 18px; }
     .app img { width: 64px; height: 64px; }
     .app .detail { grid-column: 2; }
+    .app-photo { grid-column: 1 / -1; max-width: none; }
     .repos { grid-template-columns: 1fr; }
     .ask .card { grid-template-columns: 1fr; }
     .top nav { display: none; }
@@ -408,6 +412,10 @@
             <p>It sums a half life decay curve across every drink you log and predicts the earliest time you can sleep without caffeine in the way. Leo, an AI sleep coach, explains the numbers. I also open sourced an MCP server that runs the same math for AI assistants.</p>
             <div class="links"><a href="https://apps.apple.com/us/app/caffeine-curfew-caffeine-log/id6757022559">App Store</a><a href="https://github.com/garrettmichae1/CaffeineCurfewMCPServer">MCP server</a></div>
           </div>
+          <figure class="app-photo">
+            <img src="assets/caffeine-curfew-watch-phone.jpg" width="1100" height="1099" loading="lazy" alt="Caffeine Curfew running on an Apple Watch and an iPhone held side by side. The watch shows 93 mg of caffeine active; the phone shows 49 mg at bedtime and caffeine clear by 10:29 AM.">
+            <figcaption>Caffeine Curfew on Apple Watch and iPhone.</figcaption>
+          </figure>
         </li>
         <li class="app">
           <img src="assets/imagine.png" alt="">
