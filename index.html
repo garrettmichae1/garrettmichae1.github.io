@@ -65,7 +65,7 @@
 
   /* Header */
   .top {
-    display: flex; justify-content: space-between; align-items: baseline;
+    display: flex; justify-content: flex-end; align-items: baseline;
     padding: 28px 0; font-family: var(--display); font-size: 1rem;
   }
   .top .mark { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
@@ -216,7 +216,8 @@
     .app-photo { grid-column: 1 / -1; max-width: none; }
     .repos { grid-template-columns: 1fr; }
     .ask .card { grid-template-columns: 1fr; }
-    .top nav { display: none; }
+    .top { display: none; }
+    .hero { padding-top: 56px; }
   }
   @media (max-width: 520px) {
     body { font-size: 1.0625rem; }
@@ -340,7 +341,6 @@
 </div>
 <div class="wrap">
   <header class="top">
-    <a class="mark" href="#">Garrett Woodside</a>
     <nav aria-label="Sections">
       <a href="#apps">Apps</a>
       <a href="#code">Code</a>
