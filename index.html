@@ -23,8 +23,8 @@
     --ink: #18201C;
     --muted: #56615A;
     --rule: #D3DAD3;
-    --cobalt: #2446E0;
-    --sun: #F2C230;
+    --cobalt: #0E1110;
+    --sun: #E8E3D6;
     --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
     --body: "Newsreader", Georgia, serif;
   }
@@ -42,7 +42,7 @@
   a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
   a:focus-visible, .button:focus-visible {
-    outline: 3px solid var(--sun);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -112,8 +112,8 @@
   .hbtn.primary { color: #fff; background: linear-gradient(180deg, #26302B, var(--ink)); border-color: var(--ink); box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 14px 28px -14px rgba(24,32,28,.7); }
   .hbtn.primary svg { opacity: 1; }
   .hbtn:hover { translate: 0 -2px; border-color: rgba(24,32,28,.3); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 16px 30px -16px rgba(24,32,28,.55); }
-  .hbtn.primary:hover { background: linear-gradient(180deg, #2f4be8, var(--cobalt)); border-color: var(--cobalt); }
-  .hbtn:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .hbtn.primary:hover { background: #000; border-color: #000; }
+  .hbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .button {
     font-family: var(--display); font-weight: 600; font-size: 1rem;
     display: inline-block; padding: 12px 20px; border-radius: 999px;
@@ -173,7 +173,7 @@
     margin: 0 0 14px;
   }
   .section-intro { color: var(--muted); margin: 0 0 40px; }
-  .eyebrow { font-family: var(--display); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobalt); margin: 0 0 14px; }
+  .eyebrow { font-family: var(--display); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 
 
   /* Handwritten signature */
@@ -226,7 +226,7 @@
   .repo h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
   .repo h3 a { color: var(--ink); text-decoration: none; }
   .repo h3 a:hover { color: var(--cobalt); text-decoration: underline; }
-  .repo .lang { font-family: var(--display); font-size: 0.9rem; color: var(--cobalt); font-weight: 600; margin: 0 0 8px; }
+  .repo .lang { font-family: var(--display); font-size: 0.9rem; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
   .repo p { margin: 0; font-size: 1.0625rem; color: var(--muted); }
 
   /* Timeline: a real sequence */
@@ -237,7 +237,7 @@
     content: ""; position: absolute; left: 80px; top: 9px; width: 14px; height: 14px;
     border-radius: 50%; background: #FBFCFA; border: 3px solid var(--ink);
   }
-  .road li.now::before { background: var(--sun); border-color: var(--ink); }
+  .road li.now::before { background: var(--ink); border-color: var(--ink); }
   .road .year { font-family: var(--display); font-weight: 700; font-size: 1.15rem; padding-top: 2px; }
   .road h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin: 0 0 4px; letter-spacing: -0.01em; }
   .road p { margin: 0; color: var(--muted); max-width: 36em; }
@@ -277,8 +277,8 @@
   }
   .ask .card::before {
     content: ""; position: absolute; inset: -40%; z-index: -1; pointer-events: none;
-    background: radial-gradient(30% 30% at 20% 20%, rgba(36,70,224,.45), transparent 70%),
-                radial-gradient(28% 28% at 85% 80%, rgba(242,194,48,.22), transparent 70%);
+    background: radial-gradient(30% 30% at 20% 20%, rgba(232,227,214,.13), transparent 70%),
+                radial-gradient(28% 28% at 85% 80%, rgba(232,227,214,.08), transparent 70%);
   }
   @media (prefers-reduced-motion: no-preference) {
     .ask .card::before { animation: glow 14s ease-in-out infinite alternate; }
@@ -358,7 +358,7 @@
   /* A sun-colored stroke draws under each section title */
   section > h2::after {
     content: ""; display: block; width: 64px; height: 5px; margin-top: 16px; border-radius: 3px;
-    background: linear-gradient(90deg, var(--sun), #F28A30);
+    background: var(--ink);
   }
   .motion section > h2::after { scale: 0 1; transform-origin: 0 50%; transition: scale 1s cubic-bezier(.16,1,.3,1) .35s; }
   .motion section > h2.in::after { scale: 1 1; }
@@ -380,7 +380,7 @@
   /* The current role pulses */
   .road li.now::after {
     content: ""; position: absolute; left: 78px; top: 7px; width: 20px; height: 20px; border-radius: 50%;
-    box-sizing: border-box; border: 2px solid var(--sun); opacity: 0; pointer-events: none;
+    box-sizing: border-box; border: 2px solid var(--ink); opacity: 0; pointer-events: none;
   }
   .motion .road li.now::after { animation: ping 2.6s cubic-bezier(.2,.7,.3,1) 1.2s infinite; }
   @keyframes ping { 0% { opacity: .9; scale: 1; } 80%, 100% { opacity: 0; scale: 2.6; } }
@@ -405,7 +405,7 @@
     .tint i:nth-child(even) { animation-duration: 32s; animation-direction: alternate-reverse; }
     @keyframes drift { from { transform: translate3d(-3%, -2%, 0) rotate(-2deg); } to { transform: translate3d(3%, 2%, 0) rotate(2deg); } }
   }
-  .progress { transition: background-color .4s ease; box-shadow: 0 0 12px var(--glow, rgba(36,70,224,.5)); }
+  .progress { transition: background-color .4s ease; box-shadow: none; }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -419,7 +419,7 @@
   .motion .road li { z-index: 1; }
   .motion .road li::before { transition: background-color .4s ease, border-color .4s ease, scale .4s cubic-bezier(.2,.9,.3,1.4); z-index: 1; }
   .motion .road li.passed::before { background: var(--cobalt); border-color: var(--cobalt); scale: 1.15; }
-  .motion .road li.now.passed::before { background: var(--sun); border-color: var(--ink); }
+  .motion .road li.now.passed::before { background: var(--ink); border-color: var(--ink); }
 
   @media (max-width: 520px) {
     .motion :is(.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .app, .repo, .road li, .edu, .snap, .ask .card) { translate: 0 16px; }
@@ -500,11 +500,11 @@
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="tint" aria-hidden="true">
-  <i style="--c:#EDF1F9;--a1:rgba(36,70,224,.10);--a2:rgba(242,194,48,.08)"></i>
-  <i style="--c:#F0EEF8;--a1:rgba(124,77,255,.10);--a2:rgba(36,70,224,.06)"></i>
-  <i style="--c:#F7F1E3;--a1:rgba(242,194,48,.16);--a2:rgba(255,122,89,.07)"></i>
-  <i style="--c:#F8EEE8;--a1:rgba(255,122,89,.11);--a2:rgba(230,80,140,.06)"></i>
-  <i style="--c:#EAF3EE;--a1:rgba(31,157,107,.10);--a2:rgba(36,70,224,.06)"></i>
+  <i style="--c:#ECEDEA;--a1:rgba(0,0,0,.05);--a2:rgba(0,0,0,.03)"></i>
+  <i style="--c:#E9EAE8;--a1:rgba(0,0,0,.06);--a2:rgba(0,0,0,.03)"></i>
+  <i style="--c:#EDECE8;--a1:rgba(60,50,30,.06);--a2:rgba(0,0,0,.03)"></i>
+  <i style="--c:#E8E8E6;--a1:rgba(0,0,0,.07);--a2:rgba(0,0,0,.03)"></i>
+  <i style="--c:#EBECEA;--a1:rgba(0,0,0,.05);--a2:rgba(0,0,0,.04)"></i>
 </div>
 <div class="playground" aria-hidden="true">
   <div class="ball blue"></div>
@@ -891,7 +891,7 @@
   const layers = [...document.querySelectorAll('.tint i')];
   const sections = ['#apps', '#code', '#story', '#photos', '#contact'].map((q) => document.querySelector(q));
   if (!layers.length || sections.some((x) => !x)) return;
-  const accents = [[36,70,224], [107,77,230], [214,150,10], [232,97,60], [31,157,107]];
+  const accents = [[14,17,16], [14,17,16], [14,17,16], [14,17,16], [14,17,16]];
   const bar = () => document.querySelector('.progress');
   let tops = [], queued = false;
   const measure = () => { tops = sections.map((el) => el.getBoundingClientRect().top + scrollY); paint(); };
@@ -911,7 +911,7 @@
     const p = bar();
     if (p) {
       const k = 1 - total;
-      const c = [r + 36 * k, g + 70 * k, b + 224 * k].map(Math.round).join(',');
+      const c = [r + 14 * k, g + 17 * k, b + 16 * k].map(Math.round).join(',');
       p.style.backgroundColor = `rgb(${c})`;
       p.style.setProperty('--glow', `rgba(${c},.55)`);
     }
