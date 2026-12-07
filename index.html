@@ -95,6 +95,8 @@
   }
   .hero p.intro { margin: 0 0 32px; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .button { padding: 12px 16px; }
   .button {
     font-family: var(--display); font-weight: 600; font-size: 1rem;
     display: inline-block; padding: 12px 20px; border-radius: 999px;
@@ -247,6 +249,10 @@
     .road li::before { left: 56px; }
     .edu { margin-left: 82px; }
     .gallery { grid-template-columns: 1fr; gap: 22px; padding: 8px 10px; }
+    .hero-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .hero-actions .button { text-align: center; padding: 12px 6px; font-size: 0.95rem; white-space: nowrap; }
+    .hero-actions .primary { grid-column: 1 / -1; padding: 14px 20px; font-size: 1.02rem; }
+    @media (max-width: 380px) { .hero-actions .button:not(.primary) { font-size: 0.88rem; padding: 11px 4px; } }
     .snap.wide { grid-column: auto; }
     section, .ask { padding-top: 72px; }
   }
@@ -380,10 +386,10 @@
         <h1>Garrett<br>Woodside</h1>
         <p class="lede">Product-focused builder. I design the data flow, architect the system, and ship the product.</p>
         <p class="intro measure">I've been building businesses since I was a kid. My first LLC was a same-day laundry pickup and delivery service for luxury neighborhoods in Orange County. School gave me intellectual freedom, but business has been the thread my whole life, and software is one of the ways I build. Today I build with AI and swarms of agents to multiply what one person can ship. Now I want to bring that to a bigger team, working on something that brings joy or security to millions of people.</p>
-        <div class="actions">
+        <div class="actions hero-actions">
           <a class="button primary" href="#apps">See what I've shipped</a>
-          <a class="button secondary" href="services.html">My AI services deck</a>
-          <a class="button secondary" href="assets/Garrett-Woodside-Resume.pdf">Résumé (PDF)</a>
+          <a class="button secondary" href="services.html">AI services</a>
+          <a class="button secondary" href="assets/Garrett-Woodside-Resume.pdf">Résumé</a>
           <a class="button secondary" href="mailto:garrettiswoodside@gmail.com">Email me</a>
         </div>
       </div>
