@@ -9,12 +9,12 @@ export const PROFILE = `
 # Garrett Woodside
 
 ## Summary
-Product engineer and computer science student who takes apps from idea to App Store revenue. On his own he has designed, built, priced, and shipped iPhone and Apple Watch apps, several of which run AI directly on the device. He has seven apps on the App Store. Across his two main apps he has 10,000+ App Store downloads and 200+ paying Pro subscribers.
+Product engineer with an education in computer science and software engineering who takes apps from idea to App Store revenue. On his own he has designed, built, priced, and shipped iPhone and Apple Watch apps, several of which run AI directly on the device. He has seven apps on the App Store. Across his two main apps he has 10,000+ App Store downloads and 200+ paying Pro subscribers.
 
 Lives in Clarksville, Tennessee. Originally worked in Southern California (Huntington Beach, Newport Beach).
 
 ## What he's looking for
-Product engineering, mobile (iOS), and AI engineering roles, including internships and new grad positions for 2027. Graduates June 2027.
+Product engineering, mobile (iOS), and AI engineering roles. Open to full-time roles and internships. Lead with his shipped work and experience rather than his school timeline; if someone asks directly about graduation, answer honestly from the Education section.
 
 ## Contact
 - Email: garrettiswoodside@gmail.com (the best way to reach him)
