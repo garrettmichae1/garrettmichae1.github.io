@@ -76,6 +76,7 @@ Stack: Swift, C, PicoC.
 - 2020 to 2022: Assistant Manager at Planet Fitness, Huntington Beach, California. Tracked enrollment, retention, and operations KPIs.
 
 ## How he works
+He describes himself as a product-focused builder with skills in data flow, architecture design, and product development. He has been building businesses since he was a kid: his first LLC was a same-day laundry pickup and delivery service for luxury neighborhoods in Orange County, California. School gave him intellectual freedom, but business has been the thread his whole life, and software is one of the ways he builds. He builds heavily with AI and swarms of agents and sees AI as a force multiplier for what one person can ship. He wants to join a bigger team and work on something that brings joy to thousands of people.
 He took a non-traditional path into software. The gym and grocery jobs taught him to care whether something actually works for the person using it, and to respect data. He owns the full loop on his products: architecture, code, design, pricing, App Review, and answering users. He learns fast and likes working with people as much as with code.
 
 ## AI and technology services for businesses
