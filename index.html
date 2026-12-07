@@ -201,8 +201,11 @@
   .edu strong { color: var(--ink); font-weight: 600; }
 
   /* Photo gallery: snapshots pinned at a slight angle, straightening on hover */
-  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px 32px; align-items: center; padding: 12px 4px; }
-  .snap.wide { grid-column: span 2; }
+  .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 36px 32px; align-items: center; padding: 12px 4px; }
+  .gallery .snap { grid-column: span 2; }
+  .gallery .snap.wide { grid-column: span 4; }
+  .gallery .snap.left { grid-column: 2 / 4; }
+  .gallery .snap.right { grid-column: 4 / 6; }
   .snap {
     display: block; background: #fff; padding: 12px 12px 16px; border-radius: 6px; text-decoration: none; color: var(--ink);
     box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 22px 40px -22px rgba(24,32,28,.55);
@@ -213,7 +216,7 @@
   .snap:nth-child(3) { transform: rotate(-1.4deg); }
   .snap:nth-child(4) { transform: rotate(1.2deg); }
   .snap:nth-child(5) { transform: rotate(-1.6deg); }
-  .snap.solo { grid-column: 2; }
+  .snap:nth-child(6) { transform: rotate(1.6deg); }
   .snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.03); box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 30px 50px -22px rgba(24,32,28,.6); z-index: 1; position: relative; }
   .snap img { display: block; width: 100%; height: auto; border-radius: 3px; }
   .snap span { display: block; margin-top: 12px; font-family: var(--display); font-size: 0.9rem; color: var(--muted); text-align: center; }
@@ -248,8 +251,8 @@
     .app .detail { grid-column: 2; }
       .repos { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: 1fr 1fr; }
-    .snap.wide { grid-column: 1 / -1; }
-    .snap.solo { grid-column: 1 / -1; justify-self: center; max-width: calc(50% - 16px); }
+    .gallery .snap, .gallery .snap.left, .gallery .snap.right { grid-column: auto; }
+    .gallery .snap.wide { grid-column: 1 / -1; }
     .ask .card { grid-template-columns: 1fr; }
     .top { display: none; }
     .hero { padding-top: 56px; }
@@ -264,8 +267,7 @@
     .gallery { grid-template-columns: 1fr; gap: 22px; padding: 8px 10px; }
     .hero-actions { gap: 10px; max-width: none; }
     @media (max-width: 380px) { .hero-actions .button { font-size: 0.94rem; padding: 12px 6px; } }
-    .snap.wide { grid-column: auto; }
-    .snap.solo { grid-column: auto; max-width: none; }
+    .gallery .snap.wide { grid-column: auto; }
     section, .ask { padding-top: 72px; }
   }
 
@@ -649,15 +651,19 @@
           <img src="assets/caffeine-curfew-watch-phone.jpg" width="1100" height="1099" loading="lazy" alt="Caffeine Curfew running on an Apple Watch and an iPhone held side by side. The watch shows 93 mg of caffeine active; the phone shows 49 mg at bedtime and caffeine clear by 10:29 AM.">
           <span>Caffeine Curfew on Apple Watch and iPhone</span>
         </a>
-        <a class="snap" href="assets/imagine-word-search-ipad.jpg">
-          <img src="assets/imagine-word-search-ipad.jpg" width="1000" height="1170" loading="lazy" alt="Imagine: Word Search on an iPad with an Apple Pencil, showing a hard Claude Code themed puzzle with AUTOCOMPLETE and SHELL found.">
-          <span>Imagine: Word Search, a puzzle from any subject</span>
-        </a>
         <a class="snap wide" href="assets/meta-specialist.jpg">
           <img src="assets/meta-specialist.jpg" width="1200" height="560" loading="lazy" alt="The back of a Meta Adventurer smart glasses box, classic tortoise frame with clear lenses, held in hand.">
           <span>Meta Adventurer, one of the AI glasses I train teams on</span>
         </a>
-        <a class="snap solo" href="assets/deans-list.jpg">
+        <a class="snap" href="assets/meta-happy-customers.jpg">
+          <img src="assets/meta-happy-customers.jpg" width="900" height="1200" loading="lazy" alt="Two happy customers at Best Buy holding up their new Ray-Ban Meta smart glasses boxes.">
+          <span>Happy customers with their new Ray-Ban Meta</span>
+        </a>
+        <a class="snap left" href="assets/imagine-word-search-ipad.jpg">
+          <img src="assets/imagine-word-search-ipad.jpg" width="1000" height="1170" loading="lazy" alt="Imagine: Word Search on an iPad with an Apple Pencil, showing a hard Claude Code themed puzzle with AUTOCOMPLETE and SHELL found.">
+          <span>Imagine: Word Search, a puzzle from any subject</span>
+        </a>
+        <a class="snap right" href="assets/deans-list.jpg">
           <img src="assets/deans-list.jpg" width="1000" height="1051" loading="lazy" alt="Framed Austin Peay State University certificates naming Garrett Woodside to the College of STEM Dean's List for Summer 2025, with the Fall 2024 certificate on the wall behind it.">
           <span>Dean's List, College of STEM at Austin Peay</span>
         </a>
