@@ -212,6 +212,8 @@
   .snap:nth-child(2) { transform: rotate(1.8deg) translateY(10px); }
   .snap:nth-child(3) { transform: rotate(-1.4deg); }
   .snap:nth-child(4) { transform: rotate(1.2deg); }
+  .snap:nth-child(5) { transform: rotate(-1.6deg); }
+  .snap.solo { grid-column: 2; }
   .snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.03); box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 30px 50px -22px rgba(24,32,28,.6); z-index: 1; position: relative; }
   .snap img { display: block; width: 100%; height: auto; border-radius: 3px; }
   .snap span { display: block; margin-top: 12px; font-family: var(--display); font-size: 0.9rem; color: var(--muted); text-align: center; }
@@ -247,6 +249,7 @@
       .repos { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: 1fr 1fr; }
     .snap.wide { grid-column: 1 / -1; }
+    .snap.solo { grid-column: 1 / -1; justify-self: center; max-width: calc(50% - 16px); }
     .ask .card { grid-template-columns: 1fr; }
     .top { display: none; }
     .hero { padding-top: 56px; }
@@ -262,6 +265,7 @@
     .hero-actions { gap: 10px; max-width: none; }
     @media (max-width: 380px) { .hero-actions .button { font-size: 0.94rem; padding: 12px 6px; } }
     .snap.wide { grid-column: auto; }
+    .snap.solo { grid-column: auto; max-width: none; }
     section, .ask { padding-top: 72px; }
   }
 
@@ -661,6 +665,10 @@
         <a class="snap wide" href="assets/meta-specialist.jpg">
           <img src="assets/meta-specialist.jpg" width="1200" height="560" loading="lazy" alt="The back of a Meta Adventurer smart glasses box, classic tortoise frame with clear lenses, held in hand.">
           <span>Meta Adventurer, one of the AI glasses I train teams on</span>
+        </a>
+        <a class="snap solo" href="assets/deans-list.jpg">
+          <img src="assets/deans-list.jpg" width="1000" height="1051" loading="lazy" alt="Framed Austin Peay State University certificates naming Garrett Woodside to the College of STEM Dean's List for Summer 2025, with the Fall 2024 certificate on the wall behind it.">
+          <span>Dean's List, College of STEM at Austin Peay</span>
         </a>
       </div>
     </section>
