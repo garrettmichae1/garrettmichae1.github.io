@@ -184,7 +184,7 @@
 
   /* Timeline: a real sequence */
   .road { list-style: none; margin: 0; padding: 0; position: relative; }
-  .road::before { content: ""; position: absolute; left: 86px; top: 10px; bottom: 10px; width: 2px; background: var(--rule); }
+  .road::before { content: ""; position: absolute; left: 89px; top: 10px; bottom: 10px; width: 2px; background: var(--rule); }
   .road li { display: grid; grid-template-columns: 70px 1fr; gap: 40px; padding: 0 0 36px; position: relative; }
   .road li::before {
     content: ""; position: absolute; left: 80px; top: 9px; width: 14px; height: 14px;
@@ -254,10 +254,10 @@
   @media (max-width: 520px) {
     body { font-size: 1.0625rem; }
     .wrap { padding: 0 20px; }
-    .road::before { left: 62px; }
-    .road li { grid-template-columns: 48px 1fr; gap: 34px; }
-    .road li::before { left: 56px; }
-    .edu { margin-left: 82px; }
+    .road::before { left: 67px; }
+    .road li { grid-template-columns: 48px 1fr; gap: 40px; }
+    .road li::before { left: 58px; }
+    .edu { margin-left: 88px; }
     .gallery { grid-template-columns: 1fr; gap: 22px; padding: 8px 10px; }
     .hero-actions { gap: 10px; max-width: none; }
     @media (max-width: 380px) { .hero-actions .button { font-size: 0.94rem; padding: 12px 6px; } }
@@ -313,7 +313,7 @@
 
   /* The current role pulses */
   .road li.now::after {
-    content: ""; position: absolute; left: 80px; top: 9px; width: 20px; height: 20px; border-radius: 50%;
+    content: ""; position: absolute; left: 78px; top: 7px; width: 20px; height: 20px; border-radius: 50%;
     box-sizing: border-box; border: 2px solid var(--sun); opacity: 0; pointer-events: none;
   }
   .motion .road li.now::after { animation: ping 2.6s cubic-bezier(.2,.7,.3,1) 1.2s infinite; }
@@ -345,16 +345,17 @@
 
   /* Timeline fill that follows the reader */
   .motion .road::after {
-    content: ""; position: absolute; left: 86px; top: 10px; bottom: 10px; width: 2px;
+    content: ""; position: absolute; left: 89px; top: 10px; bottom: 10px; width: 2px;
     background: var(--cobalt); transform-origin: 50% 0; transform: scaleY(var(--fill, 0));
   }
+  .motion .road li { z-index: 1; }
   .motion .road li::before { transition: background-color .4s ease, border-color .4s ease, scale .4s cubic-bezier(.2,.9,.3,1.4); z-index: 1; }
   .motion .road li.passed::before { background: var(--cobalt); border-color: var(--cobalt); scale: 1.15; }
   .motion .road li.now.passed::before { background: var(--sun); border-color: var(--ink); }
 
   @media (max-width: 520px) {
     .motion :is(.hero > div > :not(h1), .facts dl > div, h2, .section-intro, .app, .repo, .road li, .edu, .snap, .ask .card) { translate: 0 16px; }
-    .motion .road::after { left: 62px; }
+    .motion .road::after { left: 67px; }
     .road li.now::after { left: 56px; }
   }
 
