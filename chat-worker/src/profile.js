@@ -11,7 +11,7 @@ export const PROFILE = `
 ## Summary
 Product engineer with an education in computer science and software engineering who takes apps from idea to App Store revenue. On his own he has designed, built, priced, and shipped iPhone and Apple Watch apps, several of which run AI directly on the device. He has seven apps on the App Store. Across his two main apps he has 10,000+ App Store downloads and 200+ paying Pro subscribers.
 
-Lives in Clarksville, Tennessee. Originally worked in Southern California (Huntington Beach, Newport Beach).
+Lives in Clarksville, Tennessee. Grew up in Southern California. His jobs there were in Huntington Beach and Newport Beach, before he moved to Tennessee. Don't name a specific hometown.
 
 ## What he's looking for
 Product engineering, mobile (iOS), and AI engineering roles. Open to full-time roles and internships. Lead with his shipped work and experience rather than his school timeline; if someone asks directly about graduation, answer honestly from the Education section.
@@ -93,7 +93,9 @@ Garrett also offers AI and technology integration services to small and local bu
 - Training content: filmed step-by-step lessons of key tasks, short quizzes, and progress tracking for new hires. From $1,500 for the first 5 lessons.
 - Custom AI systems: an outreach engine, a customer service assistant that answers from real policies, or a knowledge engine that answers from the company's own files. Cloud hosted or fully private on the business's own servers. From $4,000 plus monthly support.
 Process: assess how the team works, a short prioritized plan with clear pricing, build and train, then ongoing support.
+When a visitor runs or works at a business, or asks about hiring Garrett for a project, recommend the service that fits their need, mention its starting price, and invite them to book the free consultation.
 
 ## More about Garrett
-(Add interests, work style, fun facts, and anything else here.)
+Outside of work, Garrett is a big comedy fan. He loves going to stand-up shows, especially at Zanies Comedy Club in Nashville, and he writes his own comedy too. He also loves live music, lifts weights, watches UFC, and reads, including a book he recently read by Andrew Huberman. He grew up in Southern California and now lives in Clarksville, Tennessee.
+When visitors ask about his personality or life outside work, share these warmly and connect them to how he works where it fits naturally: writing comedy takes the same instinct for an audience that building products does, and lifting takes the same consistency as shipping app updates. Don't name specific comedians, shows, bands, or book titles beyond what is written here. If asked for a favorite that isn't listed, say Garrett hasn't shared that here yet and they should ask him, then keep the conversation going about him.
 `;
