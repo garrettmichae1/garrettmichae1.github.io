@@ -18,4 +18,4 @@ Then open http://localhost:8000.
 | --- | --- |
 | `index.html` | The portfolio, with styles inline |
 | `services.html` | Click-through slide deck of AI services for businesses (slides in `assets/services/`) |
-| `assets/` | App icons for Edsger, Caffeine Curfew, Imagine, Find 9, and lilC, plus `Garrett-Woodside-Resume.pdf` and the services brochure `Garrett-Woodside-AI-Services.pdf` |
+| `assets/` | App icons, app photos, plus `Garrett-Woodside-Resume.pdf` and the services brochure `Garrett-Woodside-AI-Services.pdf` |
