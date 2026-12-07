@@ -158,11 +158,7 @@
   .app .what { margin: 0 0 12px; }
   .app .proof { font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: var(--ink); margin: 0; }
   .app .detail p { margin: 0 0 12px; color: var(--muted); font-size: 1.0625rem; }
-  .app-photo { grid-column: 2 / -1; margin: 4px 0 0; max-width: 560px; }
-  .app .app-photo img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 24px 40px -24px rgba(24,32,28,.5); }
-  .app-photo.tall { max-width: 440px; }
   .also { margin: 24px 0 0; color: var(--muted); font-size: 1.0625rem; }
-  .app-photo figcaption { margin-top: 10px; font-size: 0.95rem; color: var(--muted); font-style: italic; }
   .links { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--display); font-size: 1rem; font-weight: 600; }
 
   /* Repos */
@@ -186,9 +182,25 @@
   .road .year { font-family: var(--display); font-weight: 700; font-size: 1.15rem; padding-top: 2px; }
   .road h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin: 0 0 4px; letter-spacing: -0.01em; }
   .road p { margin: 0; color: var(--muted); max-width: 36em; }
-  .road-photo { margin: 16px 0 0; max-width: 520px; }
-  .road-photo img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 20px 36px -22px rgba(24,32,28,.5); }
-  .road-photo figcaption { margin-top: 8px; font-size: 0.95rem; color: var(--muted); font-style: italic; }
+  .road p.meta { font-family: var(--display); font-size: 0.95rem; color: var(--ink); margin: 0 0 6px; }
+  .edu { margin: 8px 0 0 110px; padding-top: 22px; border-top: 1px solid var(--rule); max-width: 40em; }
+  .edu h3 { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); margin: 0 0 6px; }
+  .edu p { margin: 0; color: var(--muted); }
+  .edu strong { color: var(--ink); font-weight: 600; }
+
+  /* Photo gallery: snapshots pinned at a slight angle, straightening on hover */
+  .gallery { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 28px; align-items: center; padding: 12px 4px; }
+  .snap {
+    display: block; background: #fff; padding: 12px 12px 16px; border-radius: 6px; text-decoration: none; color: var(--ink);
+    box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 22px 40px -22px rgba(24,32,28,.55);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  }
+  .snap:nth-child(1) { transform: rotate(-2.5deg); }
+  .snap:nth-child(2) { transform: rotate(1.8deg) translateY(10px); }
+  .snap:nth-child(3) { transform: rotate(-1.2deg); }
+  .snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.03); box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 30px 50px -22px rgba(24,32,28,.6); z-index: 1; position: relative; }
+  .snap img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  .snap span { display: block; margin-top: 12px; font-family: var(--display); font-size: 0.9rem; color: var(--muted); text-align: center; }
 
   /* Closing */
   .ask { padding: 96px 0 0; }
@@ -218,8 +230,9 @@
     .app { grid-template-columns: 64px 1fr; gap: 18px; }
     .app img { width: 64px; height: 64px; }
     .app .detail { grid-column: 2; }
-    .app-photo { grid-column: 1 / -1; max-width: none; }
-    .repos { grid-template-columns: 1fr; }
+      .repos { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .snap:nth-child(3) { grid-column: 1 / -1; }
     .ask .card { grid-template-columns: 1fr; }
     .top { display: none; }
     .hero { padding-top: 56px; }
@@ -230,6 +243,8 @@
     .road::before { left: 62px; }
     .road li { grid-template-columns: 48px 1fr; gap: 34px; }
     .road li::before { left: 56px; }
+    .edu { margin-left: 82px; }
+    .gallery { grid-template-columns: 1fr; gap: 22px; padding: 8px 10px; }
     section, .ask { padding-top: 72px; }
   }
 
@@ -239,13 +254,13 @@
     background: var(--cobalt); transform-origin: 0 50%; transform: scaleX(0);
     pointer-events: none;
   }
-  .motion :is(.hero > div > *, .facts dl > div, h2, .section-intro, .app, .repo, .road li, .ask .card) {
+  .motion :is(.hero > div > *, .facts dl > div, h2, .section-intro, .app, .repo, .road li, .edu, .gallery, .ask .card) {
     opacity: 0;
     translate: 0 24px;
     transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1);
     transition-delay: var(--d, 0s);
   }
-  .motion :is(.hero > div > *, .facts dl > div, h2, .section-intro, .app, .repo, .road li, .ask .card).in {
+  .motion :is(.hero > div > *, .facts dl > div, h2, .section-intro, .app, .repo, .road li, .edu, .gallery, .ask .card).in {
     opacity: 1; translate: 0 0;
   }
   .motion .ask .card { translate: 0 36px; }
@@ -265,7 +280,7 @@
   .motion .road li.now.passed::before { background: var(--sun); border-color: var(--ink); }
 
   @media (max-width: 520px) {
-    .motion :is(.hero > div > *, .facts dl > div, h2, .section-intro, .app, .repo, .road li, .ask .card) { translate: 0 16px; }
+    .motion :is(.hero > div > *, .facts dl > div, h2, .section-intro, .app, .repo, .road li, .edu, .gallery, .ask .card) { translate: 0 16px; }
     .motion .road::after { left: 62px; }
   }
 
@@ -349,7 +364,7 @@
     <nav aria-label="Sections">
       <a href="#apps">Apps</a>
       <a href="#code">Code</a>
-      <a href="#story">Story</a>
+      <a href="#story">Experience</a>
       <a href="services.html">Services</a>
       <a href="#contact">Contact</a>
       <a href="assets/Garrett-Woodside-Resume.pdf">Résumé</a>
@@ -417,10 +432,6 @@
             <p>It sums a half life decay curve across every drink you log and predicts the earliest time you can sleep without caffeine in the way. Leo, an AI sleep coach, explains the numbers. Version 2.0 adds friends, shared streaks, and head-to-head challenges, plus barcode scanning, Apple Health, widgets, and Live Activities. I also open sourced an MCP server that runs the same math for AI assistants.</p>
             <div class="links"><a href="https://apps.apple.com/us/app/caffeine-curfew/id6757022559">App Store</a><a href="https://github.com/garrettmichae1/CaffeineCurfewMCPServer">MCP server</a></div>
           </div>
-          <figure class="app-photo">
-            <img src="assets/caffeine-curfew-watch-phone.jpg" width="1100" height="1099" loading="lazy" alt="Caffeine Curfew running on an Apple Watch and an iPhone held side by side. The watch shows 93 mg of caffeine active; the phone shows 49 mg at bedtime and caffeine clear by 10:29 AM.">
-            <figcaption>Caffeine Curfew on Apple Watch and iPhone.</figcaption>
-          </figure>
         </li>
         <li class="app">
           <img src="assets/imagine.png" alt="">
@@ -433,10 +444,6 @@
             <p>AI image generation produces the line art, and PencilKit handles drawing with Apple Pencil or a finger. A sister app, Imagine: Word Search, turns any subject into a playable word search with daily puzzles, streaks, and best times.</p>
             <div class="links"><a href="https://apps.apple.com/us/app/imagine-coloring-for-kids/id6762320485">Coloring on the App Store</a><a href="https://apps.apple.com/us/app/imagine-word-search-ai/id6765814324">Word Search on the App Store</a></div>
           </div>
-          <figure class="app-photo tall">
-            <img src="assets/imagine-word-search-ipad.jpg" width="1000" height="1170" loading="lazy" alt="Imagine: Word Search on an iPad with an Apple Pencil, showing a hard Claude Code themed puzzle with AUTOCOMPLETE and SHELL found.">
-            <figcaption>Imagine: Word Search on iPad, building a puzzle from any subject.</figcaption>
-          </figure>
         </li>
         <li class="app">
           <img src="assets/find9.png" alt="">
@@ -504,45 +511,73 @@
     </section>
 
     <section id="story" aria-labelledby="story-title">
-      <h2 id="story-title">How I got here</h2>
-      <p class="section-intro measure">I didn't take the straight path into software. Every job on the way taught me something I still use.</p>
+      <h2 id="story-title">Experience</h2>
+      <p class="section-intro measure">Operations, teaching, and product work, all pointed at one thing: building what actually works for the people using it.</p>
       <ol class="road">
-        <li>
-          <span class="year">2020</span>
-          <div><h3>Assistant manager, Planet Fitness</h3><p>Huntington Beach, California. I tracked enrollment, retention, and operations numbers and learned how a business actually runs day to day.</p></div>
-        </li>
-        <li>
-          <span class="year">2022</span>
-          <div><h3>Dairy inventory, Pavilions</h3><p>Newport Beach, California. I ordered perishables from sales velocity, seasonal demand, and expiration dates. Get it wrong and product ends up in the trash, so I learned to respect the data.</p></div>
-        </li>
-        <li>
-          <span class="year">2024</span>
-          <div><h3>Computer science at Austin Peay</h3><p>Clarksville, Tennessee. I went back to school, made the Dean's List, and started leading supplemental instruction labs: 8 a week, 30+ students each, and 150+ students tutored in Java, data structures, SQL, and calculus.</p></div>
-        </li>
-        <li>
-          <span class="year">2025</span>
-          <div><h3>Shipped my first app</h3><p>Caffeine Curfew went live on the App Store, and the next apps followed. I learned pricing, App Review, and how to read a one star review without taking it personally.</p></div>
-        </li>
-        <li>
-          <span class="year">2026</span>
-          <div><h3>Shipped Edsger</h3><p>I built an iPhone app that runs language models locally and only reaches for the cloud when it has to.</p></div>
-        </li>
         <li class="now">
           <span class="year">2026</span>
           <div>
-            <h3>Training Best Buy teams for Meta</h3>
-            <p>As a Meta Specialist with 2020 Companies, I'm contracted on Meta's behalf to teach Best Buy employees how Meta's AI glasses work and how to demo them, from Ray-Ban Meta to the new Meta Adventurer. On the floor, I help customers of every age try them and sell Meta Quest.</p>
-            <figure class="road-photo">
-              <img src="assets/meta-specialist.jpg" width="1200" height="560" loading="lazy" alt="The back of a Meta Adventurer smart glasses box, classic tortoise frame with clear lenses, held in hand.">
-              <figcaption>Meta Adventurer, one of the AI glasses I train teams on.</figcaption>
-            </figure>
+            <h3>Meta Specialist</h3>
+            <p class="meta">2020 Companies, on behalf of Meta · Oct 2026 to present</p>
+            <p>Train Best Buy teams on Meta's AI glasses lineup, including Ray-Ban Meta and Meta Adventurer, covering product positioning and live demos. Track floor engagement and conversion to sharpen how the products are presented.</p>
           </div>
         </li>
         <li>
-          <span class="year">2027</span>
-          <div><h3>Graduating in June</h3><p>B.S. in Computer Science with a minor in Mathematics. Ready for the next team.</p></div>
+          <span class="year">2025</span>
+          <div>
+            <h3>Founder and Lead Engineer</h3>
+            <p class="meta">Independent apps · 2025 to present</p>
+            <p>Designed, built, priced, and shipped seven iOS and watchOS apps, reaching 10,000+ downloads and 200+ paying subscribers. Architected Edsger's hybrid inference router, which keeps lighter work on device and ties cloud spend to paying users.</p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <div>
+            <h3>Supplemental Math Instructor</h3>
+            <p class="meta">Austin Peay State University · 2024 to present</p>
+            <p>Lead 8 supplemental instruction labs a week with 30+ students each, and have tutored 150+ undergraduates in Java, data structures, SQL, and calculus.</p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2022</span>
+          <div>
+            <h3>Inventory and Supply Chain Operations</h3>
+            <p class="meta">Pavilions, Newport Beach, CA · 2022 to 2024</p>
+            <p>Forecast perishable orders from sales velocity, seasonal demand, and shelf life to reduce shrink.</p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2020</span>
+          <div>
+            <h3>Assistant Manager</h3>
+            <p class="meta">Planet Fitness, Huntington Beach, CA · 2020 to 2022</p>
+            <p>Owned enrollment, retention, and operations KPIs against corporate benchmarks.</p>
+          </div>
         </li>
       </ol>
+      <div class="edu">
+        <h3>Education</h3>
+        <p><strong>B.S. Computer Science, Minor in Mathematics</strong>, Austin Peay State University. Expected June 2027. GPA 3.9, Dean's List.</p>
+      </div>
+    </section>
+
+    <section id="photos" aria-labelledby="photos-title">
+      <h2 id="photos-title">Out in the world</h2>
+      <p class="section-intro measure">The apps, and the work, off the screen.</p>
+      <div class="gallery">
+        <a class="snap" href="assets/caffeine-curfew-watch-phone.jpg">
+          <img src="assets/caffeine-curfew-watch-phone.jpg" width="1100" height="1099" loading="lazy" alt="Caffeine Curfew running on an Apple Watch and an iPhone held side by side. The watch shows 93 mg of caffeine active; the phone shows 49 mg at bedtime and caffeine clear by 10:29 AM.">
+          <span>Caffeine Curfew on Apple Watch and iPhone</span>
+        </a>
+        <a class="snap" href="assets/imagine-word-search-ipad.jpg">
+          <img src="assets/imagine-word-search-ipad.jpg" width="1000" height="1170" loading="lazy" alt="Imagine: Word Search on an iPad with an Apple Pencil, showing a hard Claude Code themed puzzle with AUTOCOMPLETE and SHELL found.">
+          <span>Imagine: Word Search, a puzzle from any subject</span>
+        </a>
+        <a class="snap" href="assets/meta-specialist.jpg">
+          <img src="assets/meta-specialist.jpg" width="1200" height="560" loading="lazy" alt="The back of a Meta Adventurer smart glasses box, classic tortoise frame with clear lenses, held in hand.">
+          <span>Meta Adventurer, one of the AI glasses I train teams on</span>
+        </a>
+      </div>
     </section>
 
     <div class="ask" id="contact">
@@ -576,7 +611,7 @@
   if (!document.documentElement.classList.contains('motion')) return;
 
   // Reveal on scroll, staggering items that arrive together
-  const targets = document.querySelectorAll('.hero > div > *, .facts dl > div, h2, .section-intro, .app, .repo, .road li, .ask .card');
+  const targets = document.querySelectorAll('.hero > div > *, .facts dl > div, h2, .section-intro, .app, .repo, .road li, .edu, .gallery, .ask .card');
   const reveal = new IntersectionObserver((entries) => {
     let i = 0;
     for (const e of entries) {
