@@ -160,6 +160,7 @@
   .app .detail p { margin: 0 0 12px; color: var(--muted); font-size: 1.0625rem; }
   .app-photo { grid-column: 2 / -1; margin: 4px 0 0; max-width: 560px; }
   .app .app-photo img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 24px 40px -24px rgba(24,32,28,.5); }
+  .app-photo.tall { max-width: 440px; }
   .app-photo figcaption { margin-top: 10px; font-size: 0.95rem; color: var(--muted); font-style: italic; }
   .links { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--display); font-size: 1rem; font-weight: 600; }
 
@@ -428,6 +429,10 @@
             <p>AI image generation produces the line art, and PencilKit handles drawing with Apple Pencil or a finger. A sister app, Imagine: Word Search, builds themed puzzles from any subject and plays on Apple Watch.</p>
             <div class="links"><a href="https://apps.apple.com/us/app/imagine-coloring-for-kids/id6762320485">App Store</a></div>
           </div>
+          <figure class="app-photo tall">
+            <img src="assets/imagine-word-search-ipad.jpg" width="1000" height="1170" loading="lazy" alt="Imagine: Word Search on an iPad with an Apple Pencil, showing a hard Claude Code themed puzzle with AUTOCOMPLETE and SHELL found.">
+            <figcaption>Imagine: Word Search on iPad, building a puzzle from any subject.</figcaption>
+          </figure>
         </li>
         <li class="app">
           <img src="assets/find9.png" alt="">
