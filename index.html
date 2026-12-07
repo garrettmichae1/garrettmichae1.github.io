@@ -97,8 +97,8 @@
   }
   .hero p.intro { margin: 0 0 32px; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 440px; }
-  .hero-actions .button { text-align: center; padding: 13px 12px; white-space: nowrap; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 360px; }
+  .hero-actions .button { text-align: center; padding: 9px 12px; font-size: 0.92rem; border-width: 1.5px; white-space: nowrap; }
   .button {
     font-family: var(--display); font-weight: 600; font-size: 1rem;
     display: inline-block; padding: 12px 20px; border-radius: 999px;
@@ -309,8 +309,8 @@
     .road li::before { left: 58px; }
     .edu { margin-left: 88px; }
     .gallery { grid-template-columns: 1fr; gap: 22px; padding: 8px 10px; }
-    .hero-actions { gap: 10px; max-width: none; }
-    @media (max-width: 380px) { .hero-actions .button { font-size: 0.94rem; padding: 12px 6px; } }
+    .hero-actions { gap: 8px; max-width: 300px; }
+    @media (max-width: 380px) { .hero-actions .button { font-size: 0.86rem; padding: 9px 6px; } }
     .gallery .snap.wide { grid-column: auto; }
     .repos { grid-template-columns: 1fr; }
     .status { font-size: 0.84rem; }
@@ -511,7 +511,6 @@
   <main>
     <div class="hero">
       <div>
-        <p class="status"><span class="pulse" aria-hidden="true"></span>Open to product, mobile &amp; AI roles</p>
         <h1 class="sig"><span class="sr-only">Garrett Woodside</span><svg class="signature" viewBox="-20 -205 1058 300" aria-hidden="true" focusable="false">
   <defs>
     <filter id="ink" x="-5%" y="-10%" width="110%" height="120%">
