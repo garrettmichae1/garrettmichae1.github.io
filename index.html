@@ -189,7 +189,8 @@
   .edu strong { color: var(--ink); font-weight: 600; }
 
   /* Photo gallery: snapshots pinned at a slight angle, straightening on hover */
-  .gallery { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 28px; align-items: center; padding: 12px 4px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px 32px; align-items: center; padding: 12px 4px; }
+  .snap.wide { grid-column: span 2; }
   .snap {
     display: block; background: #fff; padding: 12px 12px 16px; border-radius: 6px; text-decoration: none; color: var(--ink);
     box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 22px 40px -22px rgba(24,32,28,.55);
@@ -197,7 +198,8 @@
   }
   .snap:nth-child(1) { transform: rotate(-2.5deg); }
   .snap:nth-child(2) { transform: rotate(1.8deg) translateY(10px); }
-  .snap:nth-child(3) { transform: rotate(-1.2deg); }
+  .snap:nth-child(3) { transform: rotate(-1.4deg); }
+  .snap:nth-child(4) { transform: rotate(1.2deg); }
   .snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.03); box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 30px 50px -22px rgba(24,32,28,.6); z-index: 1; position: relative; }
   .snap img { display: block; width: 100%; height: auto; border-radius: 3px; }
   .snap span { display: block; margin-top: 12px; font-family: var(--display); font-size: 0.9rem; color: var(--muted); text-align: center; }
@@ -232,7 +234,7 @@
     .app .detail { grid-column: 2; }
       .repos { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: 1fr 1fr; }
-    .snap:nth-child(3) { grid-column: 1 / -1; }
+    .snap.wide { grid-column: 1 / -1; }
     .ask .card { grid-template-columns: 1fr; }
     .top { display: none; }
     .hero { padding-top: 56px; }
@@ -245,6 +247,7 @@
     .road li::before { left: 56px; }
     .edu { margin-left: 82px; }
     .gallery { grid-template-columns: 1fr; gap: 22px; padding: 8px 10px; }
+    .snap.wide { grid-column: auto; }
     section, .ask { padding-top: 72px; }
   }
 
@@ -565,6 +568,10 @@
       <h2 id="photos-title">Out in the world</h2>
       <p class="section-intro measure">The apps, and the work, off the screen.</p>
       <div class="gallery">
+        <a class="snap wide" href="assets/austin-peay-lab-prep.jpg">
+          <img src="assets/austin-peay-lab-prep.jpg" width="1300" height="1056" loading="lazy" alt="A laptop and a handwritten notebook on software architecture styles, set up on a table in a press box overlooking the Austin Peay football field.">
+          <span>Prepping a lab at Austin Peay, overlooking the field</span>
+        </a>
         <a class="snap" href="assets/caffeine-curfew-watch-phone.jpg">
           <img src="assets/caffeine-curfew-watch-phone.jpg" width="1100" height="1099" loading="lazy" alt="Caffeine Curfew running on an Apple Watch and an iPhone held side by side. The watch shows 93 mg of caffeine active; the phone shows 49 mg at bedtime and caffeine clear by 10:29 AM.">
           <span>Caffeine Curfew on Apple Watch and iPhone</span>
@@ -573,7 +580,7 @@
           <img src="assets/imagine-word-search-ipad.jpg" width="1000" height="1170" loading="lazy" alt="Imagine: Word Search on an iPad with an Apple Pencil, showing a hard Claude Code themed puzzle with AUTOCOMPLETE and SHELL found.">
           <span>Imagine: Word Search, a puzzle from any subject</span>
         </a>
-        <a class="snap" href="assets/meta-specialist.jpg">
+        <a class="snap wide" href="assets/meta-specialist.jpg">
           <img src="assets/meta-specialist.jpg" width="1200" height="560" loading="lazy" alt="The back of a Meta Adventurer smart glasses box, classic tortoise frame with clear lenses, held in hand.">
           <span>Meta Adventurer, one of the AI glasses I train teams on</span>
         </a>
