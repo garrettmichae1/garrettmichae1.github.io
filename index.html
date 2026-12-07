@@ -46,7 +46,21 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+  /* Bouncing balls behind the first screen */
+  .playground { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; z-index: 0; pointer-events: none; }
+  .ball {
+    position: absolute; top: 0; left: 0; border-radius: 50%; will-change: transform;
+    pointer-events: auto; cursor: grab; touch-action: none;
+    box-shadow: inset -10px -14px 24px rgba(0,0,0,.18), 0 18px 30px -18px rgba(24,32,28,.5);
+  }
+  .ball.blue { background: var(--cobalt); opacity: .9; }
+  .ball.gold { background: var(--sun); }
+  .ball.held { cursor: grabbing; }
+  /* Empty space on the first screen lets clicks reach the balls; content stays clickable */
+  .wrap, .top, main, .hero, .hero > div, .hero .shelf, .hero .shelf ul { pointer-events: none; }
+  .wrap :is(a, button, p, h1, figcaption, .shelf li, main > :not(.hero), footer) { pointer-events: auto; }
   .measure { max-width: 34em; }
 
   /* Header */
@@ -318,6 +332,10 @@
 </style>
 </head>
 <body>
+<div class="playground" aria-hidden="true">
+  <div class="ball blue"></div>
+  <div class="ball gold"></div>
+</div>
 <div class="wrap">
   <header class="top">
     <a class="mark" href="#">Garrett Woodside</a>
@@ -740,6 +758,112 @@
   input.addEventListener('input', () => {
     input.style.height = '';
     input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+  });
+})();
+</script>
+<script>
+// Two balls that bounce around the first screen and off each other. Grab one to fling it.
+(() => {
+  const field = document.querySelector('.playground');
+  const els = [...field.querySelectorAll('.ball')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0;
+  const balls = els.map((el, k) => ({ el, r: 0, x: 0, y: 0, vx: 0, vy: 0, held: false, k }));
+
+  function size() {
+    W = field.clientWidth; H = field.clientHeight;
+    const small = W < 600;
+    balls.forEach((b, k) => {
+      b.r = (small ? [30, 24] : [52, 40])[k];
+      b.el.style.width = b.el.style.height = b.r * 2 + 'px';
+      b.x = Math.min(Math.max(b.x, b.r), W - b.r);
+      b.y = Math.min(Math.max(b.y, b.r), H - b.r);
+    });
+  }
+  size();
+  balls[0].x = W * 0.72; balls[0].y = H * 0.3;
+  balls[1].x = W * 0.25; balls[1].y = H * 0.75;
+  const speed = W < 600 ? 170 : 260;
+  balls[0].vx = -speed * 0.8; balls[0].vy = speed * 0.6;
+  balls[1].vx = speed * 0.7; balls[1].vy = -speed * 0.7;
+  const draw = () => balls.forEach((b) => { b.el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`; });
+  draw();
+  addEventListener('resize', () => { size(); draw(); });
+  if (still) return;
+
+  const MAX = 1400;
+  function step(dt) {
+    for (const b of balls) {
+      if (b.held) continue;
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx); }
+      if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx); }
+      if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy); }
+      if (b.y > H - b.r) { b.y = H - b.r; b.vy = -Math.abs(b.vy); }
+    }
+    // Elastic collision, mass proportional to area
+    const [a, c] = balls;
+    const dx = c.x - a.x, dy = c.y - a.y, dist = Math.hypot(dx, dy), min = a.r + c.r;
+    if (dist > 0 && dist < min) {
+      const nx = dx / dist, ny = dy / dist;
+      const ma = a.held ? 1e9 : a.r * a.r, mc = c.held ? 1e9 : c.r * c.r;
+      const overlap = min - dist;
+      a.x -= nx * overlap * mc / (ma + mc); a.y -= ny * overlap * mc / (ma + mc);
+      c.x += nx * overlap * ma / (ma + mc); c.y += ny * overlap * ma / (ma + mc);
+      const rel = (a.vx - c.vx) * nx + (a.vy - c.vy) * ny;
+      if (rel > 0) {
+        const j = (2 * rel) / (1 / ma + 1 / mc);
+        if (!a.held) { a.vx -= (j / ma) * nx; a.vy -= (j / ma) * ny; }
+        if (!c.held) { c.vx += (j / mc) * nx; c.vy += (j / mc) * ny; }
+      }
+    }
+    for (const b of balls) {
+      const v = Math.hypot(b.vx, b.vy);
+      if (v > MAX) { b.vx *= MAX / v; b.vy *= MAX / v; }
+      // Flung balls ease back toward a calm cruising speed
+      if (v > speed * 1.2) { b.vx *= 1 - 0.6 * dt; b.vy *= 1 - 0.6 * dt; }
+      if (!b.held && v < speed * 0.5) { const f = 1 + 0.8 * dt; b.vx *= f; b.vy *= f; }
+    }
+  }
+
+  let last = 0, running = false;
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min((t - (last || t)) / 1000, 1 / 30);
+    last = t;
+    for (let s = 0; s < 4; s++) step(dt / 4);
+    draw();
+    requestAnimationFrame(frame);
+  }
+  const start = () => { if (!running) { running = true; last = 0; requestAnimationFrame(frame); } };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); else running = false; }).observe(field);
+
+  // Grab and fling
+  balls.forEach((b) => {
+    let px = 0, py = 0, pt = 0, ox = 0, oy = 0;
+    b.el.addEventListener('pointerdown', (e) => {
+      b.held = true; b.el.classList.add('held'); b.el.setPointerCapture(e.pointerId);
+      const r = field.getBoundingClientRect();
+      ox = e.clientX - r.left - b.x; oy = e.clientY - r.top - b.y;
+      px = e.clientX; py = e.clientY; pt = performance.now(); b.vx = b.vy = 0;
+    });
+    b.el.addEventListener('pointermove', (e) => {
+      if (!b.held) return;
+      const r = field.getBoundingClientRect(), now = performance.now(), dt = Math.max((now - pt) / 1000, 0.008);
+      b.x = Math.min(Math.max(e.clientX - r.left - ox, b.r), W - b.r);
+      b.y = Math.min(Math.max(e.clientY - r.top - oy, b.r), H - b.r);
+      b.vx = 0.6 * b.vx + 0.4 * (e.clientX - px) / dt;
+      b.vy = 0.6 * b.vy + 0.4 * (e.clientY - py) / dt;
+      px = e.clientX; py = e.clientY; pt = now;
+    });
+    const drop = () => {
+      if (!b.held) return;
+      b.held = false; b.el.classList.remove('held');
+      if (performance.now() - pt > 80) { b.vx *= 0.3; b.vy *= 0.3; }
+      if (Math.hypot(b.vx, b.vy) < 40) { b.vx = speed * 0.6; b.vy = -speed * 0.5; }
+    };
+    b.el.addEventListener('pointerup', drop);
+    b.el.addEventListener('pointercancel', drop);
   });
 })();
 </script>
