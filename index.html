@@ -58,6 +58,9 @@
   .ball.blue { background: radial-gradient(circle at 32% 28%, #4a4f4c, #0b0c0c 62%); }
   .ball.gold { background: radial-gradient(circle at 32% 28%, #4a4f4c, #0b0c0c 62%); }
   .ball.held { cursor: grabbing; }
+  /* Every bounce shifts the ball's hue around the spectrum */
+  @property --h { syntax: '<number>'; inherits: false; initial-value: 0; }
+  .ball.lit { background: radial-gradient(circle at 32% 28%, hsl(var(--h) 95% 74%), hsl(var(--h) 88% 46%) 62%); transition: --h .35s ease; }
   /* Empty space on the first screen lets clicks reach the balls; content stays clickable */
   .wrap, .top, main, .hero, .hero > div, .hero .shelf, .hero .shelf ul { pointer-events: none; }
   .wrap :is(a, button, p, h1, figcaption, .shelf li, main > :not(.hero), footer) { pointer-events: auto; }
@@ -1358,14 +1361,22 @@
   if (still) return;
 
   const MAX = 1400;
+  // Each collision moves a ball 47 degrees around the color wheel
+  balls.forEach((b, k) => { b.hue = k ? 200 : 20; b.lastHit = 0; });
+  function hit(b) {
+    const now = performance.now();
+    if (now - b.lastHit < 90) return;
+    b.lastHit = now; b.hue += 47;
+    b.el.classList.add('lit'); b.el.style.setProperty('--h', b.hue);
+  }
   function step(dt) {
     for (const b of balls) {
       if (b.held) continue;
       b.x += b.vx * dt; b.y += b.vy * dt;
-      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx); }
-      if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx); }
-      if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy); }
-      if (b.y > H - b.r) { b.y = H - b.r; b.vy = -Math.abs(b.vy); }
+      if (b.x < b.r) { b.x = b.r; if (b.vx < 0) hit(b); b.vx = Math.abs(b.vx); }
+      if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) hit(b); b.vx = -Math.abs(b.vx); }
+      if (b.y < b.r) { b.y = b.r; if (b.vy < 0) hit(b); b.vy = Math.abs(b.vy); }
+      if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) hit(b); b.vy = -Math.abs(b.vy); }
     }
     // Elastic collision, mass proportional to area
     const [a, c] = balls;
@@ -1378,6 +1389,7 @@
       c.x += nx * overlap * ma / (ma + mc); c.y += ny * overlap * ma / (ma + mc);
       const rel = (a.vx - c.vx) * nx + (a.vy - c.vy) * ny;
       if (rel > 0) {
+        hit(a); hit(c);
         const j = (2 * rel) / (1 / ma + 1 / mc);
         if (!a.held) { a.vx -= (j / ma) * nx; a.vy -= (j / ma) * ny; }
         if (!c.held) { c.vx += (j / mc) * nx; c.vy += (j / mc) * ny; }
