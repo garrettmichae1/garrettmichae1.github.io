@@ -299,6 +299,7 @@
   .gallery .snap.wide { grid-column: span 4; }
   .gallery .snap.left { grid-column: 2 / 4; }
   .gallery .snap.right { grid-column: 4 / 6; }
+  .gallery .snap.center { grid-column: 3 / 5; }
   .snap {
     display: block; background: #fff; padding: 12px 12px 16px; border-radius: 6px; text-decoration: none; color: var(--ink);
     box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 22px 40px -22px rgba(24,32,28,.55);
@@ -352,7 +353,7 @@
       .repos { grid-template-columns: 1fr 1fr; }
       .repos .repo { border-bottom: 1px solid var(--rule); }
     .gallery { grid-template-columns: 1fr 1fr; }
-    .gallery .snap, .gallery .snap.left, .gallery .snap.right { grid-column: auto; }
+    .gallery .snap, .gallery .snap.left, .gallery .snap.right, .gallery .snap.center { grid-column: auto; }
     .gallery .snap.wide { grid-column: 1 / -1; }
     .ask .card { grid-template-columns: 1fr; }
     .top { display: none; }
@@ -822,11 +823,7 @@
           <img src="assets/meta-happy-customers.jpg" width="900" height="1200" loading="lazy" alt="Two happy customers at Best Buy holding up their new Ray-Ban Meta smart glasses boxes.">
           <span>Happy customers with their new Ray-Ban Meta</span>
         </a>
-        <a class="snap left" href="assets/imagine-word-search-ipad.jpg">
-          <img src="assets/imagine-word-search-ipad.jpg" width="1000" height="1170" loading="lazy" alt="Imagine: Word Search on an iPad with an Apple Pencil, showing a hard Claude Code themed puzzle with AUTOCOMPLETE and SHELL found.">
-          <span>Imagine: Word Search, a puzzle from any subject</span>
-        </a>
-        <a class="snap right" href="assets/deans-list.jpg">
+        <a class="snap center" href="assets/deans-list.jpg">
           <img src="assets/deans-list.jpg" width="1000" height="1051" loading="lazy" alt="Framed Austin Peay State University certificates naming Garrett Woodside to the College of STEM Dean's List for Summer 2025, with the Fall 2024 certificate on the wall behind it.">
           <span>Dean's List, College of STEM at Austin Peay</span>
         </a>
