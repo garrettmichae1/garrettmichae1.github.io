@@ -293,27 +293,29 @@
   .edu p { margin: 0; color: var(--muted); }
   .edu strong { color: var(--ink); font-weight: 600; }
 
-  /* Photo gallery: snapshots pinned at a slight angle, straightening on hover */
-  .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 36px 32px; align-items: center; padding: 12px 4px; }
-  .gallery .snap { grid-column: span 2; }
-  .gallery .snap.wide { grid-column: span 4; }
-  .gallery .snap.left { grid-column: 2 / 4; }
-  .gallery .snap.right { grid-column: 4 / 6; }
-  .gallery .snap.center { grid-column: 3 / 5; }
-  .snap {
-    display: block; background: #fff; padding: 12px 12px 16px; border-radius: 6px; text-decoration: none; color: var(--ink);
-    box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 22px 40px -22px rgba(24,32,28,.55);
-    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  /* Photo gallery: a swipeable strip of snapshots */
+  .gallery-wrap { position: relative; }
+  .gallery {
+    display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 12px 4px 28px; scrollbar-width: none; overscroll-behavior-x: contain;
   }
-  .snap:nth-child(1) { transform: rotate(-2.5deg); }
-  .snap:nth-child(2) { transform: rotate(1.8deg) translateY(10px); }
-  .snap:nth-child(3) { transform: rotate(-1.4deg); }
-  .snap:nth-child(4) { transform: rotate(1.2deg); }
-  .snap:nth-child(5) { transform: rotate(-1.6deg); }
-  .snap:nth-child(6) { transform: rotate(1.6deg); }
-  .snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.03); box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 30px 50px -22px rgba(24,32,28,.6); z-index: 1; position: relative; }
-  .snap img { display: block; width: 100%; height: auto; border-radius: 3px; }
-  .snap span { display: block; margin-top: 12px; font-family: var(--display); font-size: 0.9rem; color: var(--muted); text-align: center; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .snap {
+    flex: 0 0 auto; scroll-snap-align: center; display: block; background: #fff; padding: 10px; border-radius: 6px;
+    box-shadow: 0 1px 0 rgba(24,32,28,.08), 0 22px 40px -22px rgba(24,32,28,.55);
+  }
+  .snap img { display: block; height: 420px; width: auto; max-width: 80vw; object-fit: cover; border-radius: 3px; }
+  .gal-btn {
+    position: absolute; top: calc(50% - 8px); translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: #fff; color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; pointer-events: auto;
+    box-shadow: 0 6px 18px -6px rgba(24,32,28,.45); transition: opacity .2s;
+  }
+  .gal-btn.prev { left: -10px; } .gal-btn.next { right: -10px; }
+  .gal-btn:disabled { opacity: 0; pointer-events: none; }
+  .gal-dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+  .gal-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--rule); cursor: pointer; pointer-events: auto; transition: background .2s, width .2s; }
+  .gal-dots button[aria-current="true"] { background: var(--ink); width: 22px; border-radius: 4px; }
+  @media (hover: none) { .gal-btn { display: none; } }
 
   /* Closing */
   .ask { padding: 96px 0 0; }
@@ -352,9 +354,6 @@
     .facts dl { grid-template-columns: repeat(2, 1fr); }
       .repos { grid-template-columns: 1fr 1fr; }
       .repos .repo { border-bottom: 1px solid var(--rule); }
-    .gallery { grid-template-columns: 1fr 1fr; }
-    .gallery .snap, .gallery .snap.left, .gallery .snap.right, .gallery .snap.center { grid-column: auto; }
-    .gallery .snap.wide { grid-column: 1 / -1; }
     .ask .card { grid-template-columns: 1fr; }
     .top { display: none; }
     .hero { padding-top: 56px; }
@@ -366,10 +365,11 @@
     .road li { grid-template-columns: 48px 1fr; gap: 40px; }
     .road li::before { left: 58px; }
     .edu { margin-left: 88px; }
-    .gallery { grid-template-columns: 1fr; gap: 22px; padding: 8px 10px; }
+    .gallery { gap: 14px; }
+    .snap { padding: 8px; }
+    .snap img { height: 340px; max-width: 78vw; }
     .hero-actions { gap: 8px; max-width: none; }
     @media (max-width: 380px) { .hbtn { font-size: 0.88rem; padding: 10px 8px; gap: 7px; } }
-    .gallery .snap.wide { grid-column: auto; }
     .repos { grid-template-columns: 1fr; }
     .status { font-size: 0.84rem; }
     section, .ask { padding-top: 72px; }
@@ -381,14 +381,14 @@
     background: var(--cobalt); transform-origin: 0 50%; transform: scaleX(0);
     pointer-events: none;
   }
-  .motion :is(.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .tile, .repo, .road li, .edu, .snap, .ask .card) {
+  .motion :is(.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .tile, .repo, .road li, .edu, .gallery-wrap, .ask .card) {
     opacity: 0;
     translate: 0 30px;
     filter: blur(6px);
     transition: opacity .9s cubic-bezier(.16,1,.3,1), translate 1.1s cubic-bezier(.16,1,.3,1), filter .9s cubic-bezier(.16,1,.3,1);
     transition-delay: var(--d, 0s);
   }
-  .motion :is(.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .tile, .repo, .road li, .edu, .snap, .ask .card).in {
+  .motion :is(.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .tile, .repo, .road li, .edu, .gallery-wrap, .ask .card).in {
     opacity: 1; translate: 0 0; filter: none;
   }
   .motion .ask .card { translate: 0 36px; }
@@ -411,16 +411,6 @@
   .motion .tile img { scale: .6; rotate: -10deg; opacity: 0; transition: scale .9s cubic-bezier(.34,1.56,.64,1) .15s, rotate .9s cubic-bezier(.34,1.56,.64,1) .15s, opacity .5s ease .15s; }
   .motion .tile.in img { scale: 1; rotate: 0deg; opacity: 1; }
   .motion .tile.in button:hover img { scale: 1.06; transition-delay: 0s; transition-duration: .45s; }
-
-  /* Photos drop onto the table one at a time */
-  .motion .gallery .snap {
-    translate: 0 70px; scale: .9; rotate: var(--r0, 5deg);
-    transition: opacity .8s cubic-bezier(.16,1,.3,1) var(--d, 0s), translate 1.2s cubic-bezier(.16,1,.3,1) var(--d, 0s),
-      scale 1.2s cubic-bezier(.16,1,.3,1) var(--d, 0s), rotate 1.3s cubic-bezier(.34,1.3,.64,1) var(--d, 0s), filter .8s ease var(--d, 0s),
-      transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
-  }
-  .motion .gallery .snap:nth-child(even) { --r0: -6deg; }
-  .motion .gallery .snap.in { scale: 1; rotate: 0deg; }
 
   /* The current role pulses */
   .road li.now::after {
@@ -467,7 +457,7 @@
   .motion .road li.now.passed::before { background: var(--ink); border-color: var(--ink); }
 
   @media (max-width: 520px) {
-    .motion :is(.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .tile, .repo, .road li, .edu, .snap, .ask .card) { translate: 0 16px; }
+    .motion :is(.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .tile, .repo, .road li, .edu, .gallery-wrap, .ask .card) { translate: 0 16px; }
     .motion .road::after { left: 67px; }
     .road li.now::after { left: 56px; }
   }
@@ -783,27 +773,17 @@
 
     <section id="photos" aria-labelledby="photos-title">
       <h2 id="photos-title">Photos</h2>
-      <div class="gallery">
-        <a class="snap wide" href="assets/austin-peay-lab-prep.jpg">
-          <img src="assets/austin-peay-lab-prep.jpg" width="1300" height="1056" loading="lazy" alt="A laptop and a handwritten notebook on software architecture styles, set up on a table in a press box overlooking the Austin Peay football field.">
-          <span>Prepping a lab at Austin Peay, overlooking the field</span>
-        </a>
-        <a class="snap" href="assets/caffeine-curfew-watch-phone.jpg">
-          <img src="assets/caffeine-curfew-watch-phone.jpg" width="1100" height="1099" loading="lazy" alt="Caffeine Curfew running on an Apple Watch and an iPhone held side by side. The watch shows 93 mg of caffeine active; the phone shows 49 mg at bedtime and caffeine clear by 10:29 AM.">
-          <span>Caffeine Curfew on Apple Watch and iPhone</span>
-        </a>
-        <a class="snap wide" href="assets/meta-specialist.jpg">
-          <img src="assets/meta-specialist.jpg" width="1200" height="560" loading="lazy" alt="The back of a Meta Adventurer smart glasses box, classic tortoise frame with clear lenses, held in hand.">
-          <span>Meta Adventurer, one of the AI glasses I train teams on</span>
-        </a>
-        <a class="snap" href="assets/meta-happy-customers.jpg">
-          <img src="assets/meta-happy-customers.jpg" width="900" height="1200" loading="lazy" alt="Two happy customers at Best Buy holding up their new Ray-Ban Meta smart glasses boxes.">
-          <span>Happy customers with their new Ray-Ban Meta</span>
-        </a>
-        <a class="snap center" href="assets/deans-list.jpg">
-          <img src="assets/deans-list.jpg" width="1000" height="1051" loading="lazy" alt="Framed Austin Peay State University certificates naming Garrett Woodside to the College of STEM Dean's List for Summer 2025, with the Fall 2024 certificate on the wall behind it.">
-          <span>Dean's List, College of STEM at Austin Peay</span>
-        </a>
+      <div class="gallery-wrap">
+        <div class="gallery" tabindex="0" aria-label="Photo gallery, swipe or use the arrows">
+          <a class="snap" href="assets/austin-peay-lab-prep.jpg"><img src="assets/austin-peay-lab-prep.jpg" width="1300" height="1056" loading="lazy" alt="A laptop and a handwritten notebook on software architecture styles, set up on a table in a press box overlooking the Austin Peay football field."></a>
+          <a class="snap" href="assets/caffeine-curfew-watch-phone.jpg"><img src="assets/caffeine-curfew-watch-phone.jpg" width="1100" height="1099" loading="lazy" alt="Caffeine Curfew running on an Apple Watch and an iPhone held side by side. The watch shows 93 mg of caffeine active; the phone shows 49 mg at bedtime and caffeine clear by 10:29 AM."></a>
+          <a class="snap" href="assets/meta-specialist.jpg"><img src="assets/meta-specialist.jpg" width="1200" height="560" loading="lazy" alt="The back of a Meta Adventurer smart glasses box, classic tortoise frame with clear lenses, held in hand."></a>
+          <a class="snap" href="assets/meta-happy-customers.jpg"><img src="assets/meta-happy-customers.jpg" width="900" height="1200" loading="lazy" alt="Two happy customers at Best Buy holding up their new Ray-Ban Meta smart glasses boxes."></a>
+          <a class="snap" href="assets/deans-list.jpg"><img src="assets/deans-list.jpg" width="1000" height="1051" loading="lazy" alt="Framed Austin Peay State University certificates naming Garrett Woodside to the College of STEM Dean's List for Summer 2025, with the Fall 2024 certificate on the wall behind it."></a>
+        </div>
+        <button class="gal-btn prev" type="button" aria-label="Previous photo">&larr;</button>
+        <button class="gal-btn next" type="button" aria-label="Next photo">&rarr;</button>
+        <div class="gal-dots"></div>
       </div>
     </section>
 
@@ -837,7 +817,7 @@
   if (!document.documentElement.classList.contains('motion')) return;
 
   // Reveal on scroll, staggering items that arrive together
-  const targets = document.querySelectorAll('.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .tile, .repo, .road li, .edu, .snap, .ask .card');
+  const targets = document.querySelectorAll('.hero > div > :not(h1), .facts dl > div, .eyebrow, h2, .section-intro, .tile, .repo, .road li, .edu, .gallery-wrap, .ask .card');
   const reveal = new IntersectionObserver((entries) => {
     let i = 0;
     for (const e of entries) {
@@ -1450,6 +1430,21 @@
     b.el.addEventListener('pointerup', drop);
     b.el.addEventListener('pointercancel', drop);
   });
+})();
+</script>
+<script>
+(() => {
+  const g = document.querySelector('.gallery'); if (!g) return;
+  const slides = [...g.children], wrap = g.parentElement;
+  const prev = wrap.querySelector('.prev'), next = wrap.querySelector('.next'), dots = wrap.querySelector('.gal-dots');
+  const go = (i) => { const el = slides[Math.max(0, Math.min(i, slides.length - 1))]; g.scrollTo({ left: el.offsetLeft - g.offsetLeft - (g.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' }); };
+  slides.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); });
+  const current = () => { if (g.scrollLeft < 4) return 0; if (g.scrollLeft + g.clientWidth > g.scrollWidth - 4) return slides.length - 1; const mid = g.scrollLeft + g.clientWidth / 2; let best = 0, d = 1e9; slides.forEach((el, i) => { const c = Math.abs(el.offsetLeft - g.offsetLeft + el.offsetWidth / 2 - mid); if (c < d) { d = c; best = i; } }); return best; };
+  const update = () => { const c = current(); [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === c)); prev.disabled = g.scrollLeft < 4; next.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 4; };
+  prev.onclick = () => go(current() - 1); next.onclick = () => go(current() + 1);
+  g.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } });
+  g.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update); window.addEventListener('load', update); update();
 })();
 </script>
 </body>
