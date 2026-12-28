@@ -1,2 +1,4 @@
 exclude:
   - chat-worker
+include:
+  - .well-known

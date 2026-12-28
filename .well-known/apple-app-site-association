@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3W96U86P58.gwoodside.caffMeterv3"],
+        "components": [
+          { "/": "/CaffeineCurfew/invite", "?": { "code": "?*" }, "comment": "Friend invites" },
+          { "/": "/CaffeineCurfew/invite/", "?": { "code": "?*" }, "comment": "Friend invites" }
+        ]
+      }
+    ]
+  }
+}
